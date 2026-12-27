@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f172a">
+<title>ري بشبيش</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#0f172a;--card:#1e293b;--line:#273449;--mut:#94a3b8;--tx:#e2e8f0}
+body{font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--tx);min-height:100vh;
+ padding:calc(env(safe-area-inset-top) + 14px) 14px calc(env(safe-area-inset-bottom) + 90px)}
+.wrap{max-width:440px;margin:0 auto}
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.top .d1{font-size:24px;font-weight:800;color:#fff;line-height:1.3}
+.top .d2{font-size:14px;color:var(--mut)}
+.navb{display:flex;gap:6px}
+.navb button{width:40px;height:40px;border-radius:12px;border:1px solid #334155;background:var(--card);color:#fff;font-size:20px;font-family:inherit}
+.hero{border-radius:24px;padding:18px;background:var(--c);color:#fff;box-shadow:0 14px 34px -14px var(--c);position:relative;overflow:hidden}
+.hero .row1{display:flex;align-items:center;gap:14px}
+.letter{width:84px;height:84px;border-radius:22px;background:rgba(255,255,255,.18);display:grid;place-items:center;font-size:56px;font-weight:800;flex-shrink:0}
+.hero .t{font-size:15px;opacity:.9}
+.hero .big{font-size:22px;font-weight:800}
+.prog{height:8px;border-radius:8px;background:rgba(255,255,255,.22);margin:14px 0 6px;overflow:hidden}
+.prog i{display:block;height:100%;background:#fff;border-radius:8px}
+.se{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.se div{background:rgba(0,0,0,.16);border-radius:14px;padding:8px 10px}
+.se small{display:block;font-size:12px;opacity:.85}
+.se b{font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.chip{font-size:14px;padding:4px 11px;border-radius:999px;background:rgba(255,255,255,.2);color:#fff;border:0;font-family:inherit}
+.sec{margin-top:16px}
+.sec h3{font-size:15px;color:var(--mut);font-weight:700;margin:0 4px 8px}
+.card{background:var(--card);border-radius:20px;padding:14px}
+.next{display:flex;gap:12px;align-items:center}
+.lt{width:52px;height:52px;border-radius:15px;display:grid;place-items:center;font-size:32px;font-weight:800;color:#fff;background:var(--c);flex-shrink:0}
+.next .info{flex:1}
+.next .info b{font-size:16px}
+.next .info div{font-size:13px;color:var(--mut)}
+.cnt{text-align:center;background:#0f172a;border-radius:14px;padding:6px 10px;min-width:62px}
+.cnt b{font-size:22px;display:block;line-height:1.1}
+.cnt small{font-size:11px;color:var(--mut)}
+.chips.dark .chip{background:#0f172a;color:var(--tx);border:1px solid #334155}
+.list .r{display:flex;align-items:center;gap:10px;padding:9px 2px;border-bottom:1px solid var(--line)}
+.list .r:last-child{border:0}
+.pill{min-width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-weight:800;color:#fff;background:var(--c)}
+.list .r .x{flex:1;font-size:14px}
+.list .r .x small{display:block;color:var(--mut);font-size:12px}
+.list .r.now{background:#0f172a;border-radius:12px;padding-inline:8px}
+.search{width:100%;font:inherit;font-size:16px;padding:12px 14px;border-radius:14px;border:1px solid #334155;background:var(--card);color:#fff;outline:none}
+.search:focus{border-color:#64748b}
+.grp{margin-top:12px}
+.grp .gh{display:flex;align-items:center;gap:8px;font-weight:700;margin-bottom:6px;font-size:14px}
+.grp .gh i{width:12px;height:12px;border-radius:4px;background:var(--c)}
+.cbtn{font:inherit;font-size:14px;padding:6px 12px;border-radius:12px;border:1px solid #334155;background:var(--card);color:var(--tx);margin:0 0 6px 6px}
+.cbtn.on{background:var(--c);border-color:var(--c);color:#fff}
+.res{border-radius:20px;padding:16px;background:var(--card);border-top:6px solid var(--c);margin-top:12px}
+.res .h{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.res .h b{font-size:20px}
+.res .h small{display:block;color:var(--mut);font-size:13px}
+.kv{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:14px}
+.kv span{color:var(--mut)}
+.kv b{text-align:left}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;background:#16a34a;color:#fff}
+.tabs{position:fixed;bottom:0;left:0;right:0;z-index:10;background:rgba(15,23,42,.96);backdrop-filter:blur(8px);border-top:1px solid var(--line);
+ padding:6px 8px calc(env(safe-area-inset-bottom) + 6px);display:flex;gap:4px;justify-content:center}
+.tabs button{flex:1;max-width:130px;font:inherit;font-size:12px;line-height:1.3;white-space:nowrap;font-weight:700;padding:5px 2px;border-radius:12px;border:0;background:transparent;color:var(--mut)}
+.tabs button i{display:block;font-style:normal;font-size:19px;line-height:1.25}
+.tabs button.on{background:var(--card);color:#fff}
+.view{display:none}.view.on{display:block}
+.frame{position:fixed;top:0;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 62px)}
+.frame.scroll{overflow-y:auto;-webkit-overflow-scrolling:touch;background:#f3f6f9}
+#famhost{min-height:100%}
+@media (prefers-color-scheme:dark){.frame.scroll{background:#0f161d}}
+.frame iframe{width:100%;height:100%;border:0;display:block;background:#f3f6f5}
+@media (prefers-color-scheme:dark){.frame iframe{background:#0f161d}}
+.golink{width:100%;display:flex;align-items:center;gap:12px;text-align:right;font:inherit;color:var(--tx);background:var(--card);border:1px solid #334155;border-radius:20px;padding:14px;cursor:pointer}
+.golink i{font-style:normal;font-size:26px;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:#0f172a;flex-shrink:0}
+.golink span{flex:1;font-size:16px;font-weight:800}.golink small{display:block;font-size:12.5px;font-weight:400;color:var(--mut);margin-top:2px}
+.golink b{font-size:26px;color:var(--mut);font-weight:400}.golink:active{background:#273449}
+.backrow{font:inherit;font-size:14px;font-weight:700;color:var(--mut);background:transparent;border:0;padding:4px 2px 8px;cursor:pointer}
+.empty{color:var(--mut);text-align:center;padding:24px 0;font-size:14px}
+.back{display:none;width:100%;margin-top:10px;font:inherit;font-size:14px;padding:9px;border-radius:12px;border:0;background:#334155;color:#fff}
+input[type=date]{position:absolute;opacity:0;pointer-events:none;width:0;height:0}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- ===== today view ===== -->
+<div class="view" id="v-today">
+ <div class="top">
+  <div><div class="d1" id="dname"></div><div class="d2" id="ddate"></div></div>
+  <div class="navb">
+   <button id="prev" aria-label="اليوم السابق">›</button>
+   <button id="cal" aria-label="اختر تاريخ">📅</button>
+   <button id="next" aria-label="اليوم التالي">‹</button>
+   <input type="date" id="pick">
+  </div>
+ </div>
+ <div class="hero" id="hero"></div>
+ <button class="back" id="back">رجوع للنهارده</button>
+ <div class="sec"><h3>الدور الجاي</h3><div class="card" id="nextc"></div></div>
+ <div class="sec"><button class="golink" id="gocan"><i>🌊</i><span>دور الترع<small>اختار ترعة تعرف دورها وآخر فتحة والفتحة الجاية</small></span><b>‹</b></button></div>
+ <div class="sec"><h3>الأدوار الجاية</h3><div class="card list" id="upc"></div></div>
+</div>
+
+<!-- ===== canals view ===== -->
+<div class="view" id="v-canals">
+ <button class="backrow" id="canback">› رجوع للدور</button>
+ <div class="top"><div><div class="d1">دور الترع</div><div class="d2">اختار ترعة تعرف آخر فتحة والجاية</div></div></div>
+ <input class="search" id="q" placeholder="🔍  ابحث باسم الترعة…" autocomplete="off">
+ <div id="result"></div>
+ <div id="groups"></div>
+</div>
+
+</div>
+
+<!-- ===== orneek view (ترع هندسة بشبيش) ===== -->
+<div class="view frame scroll on" id="v-fam"><div id="famhost"></div></div>
+<div class="view frame" id="v-orneek"><iframe id="orf" title="أورنيك الترع" data-src="orneek.html"></iframe></div>
+<div class="view frame" id="v-tathir"><iframe id="ttf" title="عقد التطهيرات" data-src="tathir.html"></iframe></div>
+<div class="view frame" id="v-amlak"><iframe id="amf" title="الأملاك" data-src="amlak.html" allow="geolocation *; clipboard-write *; web-share *"></iframe></div>
+<nav class="tabs">
+ <button class="on" data-v="v-fam"><i>💧</i>فم الملاح</button>
+ <button data-v="v-today"><i>📆</i>الدور</button>
+ <button data-v="v-orneek"><i>📐</i>أورنيك الترع</button>
+ <button data-v="v-tathir"><i>🧹</i>التطهيرات</button>
+ <button data-v="v-amlak"><i>🗺️</i>الأملاك</button>
+</nav>
+
+<script>
+const D={"days":{"2026-09-02":"ب","2026-09-03":"ب","2026-09-04":"ب","2026-09-05":"ب","2026-09-06":"ب","2026-09-07":"ب","2026-09-08":"ج","2026-09-09":"ج","2026-09-10":"ج","2026-09-11":"ج","2026-09-12":"ج","2026-09-13":"أ","2026-09-14":"أ","2026-09-15":"أ","2026-09-16":"أ","2026-09-17":"أ","2026-09-18":"ب","2026-09-19":"ب","2026-09-20":"ب","2026-09-21":"ب","2026-09-22":"ب","2026-09-23":"ج","2026-09-24":"ج","2026-09-25":"ج","2026-09-26":"ج","2026-09-27":"ج","2026-09-28":"أ","2026-09-29":"أ","2026-09-30":"أ","2026-10-01":"أ","2026-10-02":"أ","2026-10-03":"ب","2026-10-04":"ب","2026-10-05":"ب","2026-10-06":"ب","2026-10-07":"ب","2026-10-08":"ج","2026-10-09":"ج","2026-10-10":"ج","2026-10-11":"ج","2026-10-12":"ج","2026-10-13":"أ","2026-10-14":"أ","2026-10-15":"أ","2026-10-16":"أ","2026-10-17":"أ","2026-10-18":"ب","2026-10-19":"ب","2026-10-20":"ب","2026-10-21":"ب","2026-10-22":"ب","2026-10-23":"ج","2026-10-24":"ج","2026-10-25":"ج","2026-10-26":"ج","2026-10-27":"ج","2026-10-28":"أ","2026-10-29":"أ","2026-10-30":"أ","2026-10-31":"أ","2026-11-01":"ب","2026-11-02":"ب","2026-11-03":"ب","2026-11-04":"ب","2026-11-05":"ب","2026-11-06":"ج","2026-11-07":"ج","2026-11-08":"ج","2026-11-09":"ج","2026-11-10":"ج","2026-11-11":"أ","2026-11-12":"أ","2026-11-13":"أ","2026-11-14":"أ","2026-11-15":"أ","2026-11-16":"ب","2026-11-17":"ب","2026-11-18":"ب","2026-11-19":"ب","2026-11-20":"ب","2026-11-21":"ج","2026-11-22":"ج","2026-11-23":"ج","2026-11-24":"ج","2026-11-25":"ج","2026-11-26":"أ","2026-11-27":"أ","2026-11-28":"أ","2026-11-29":"أ","2026-11-30":"أ","2026-12-01":"ب","2026-12-02":"ب","2026-12-03":"ب","2026-12-04":"ب","2026-12-05":"ب","2026-12-06":"ج","2026-12-07":"ج","2026-12-08":"ج","2026-12-09":"ج","2026-12-10":"ج","2026-12-11":"أ","2026-12-12":"أ","2026-12-13":"أ","2026-12-14":"أ","2026-12-15":"أ","2026-12-16":"ب","2026-12-17":"ب","2026-12-18":"ب","2026-12-19":"ب","2026-12-20":"ب","2026-12-21":"ج","2026-12-22":"ج","2026-12-23":"ج","2026-12-24":"ج","2026-12-25":"ج","2026-12-26":"أ","2026-12-27":"أ","2026-12-28":"أ","2026-12-29":"أ","2026-12-30":"أ","2026-12-31":"أ","2027-01-01":"ب","2027-01-02":"ب","2027-01-03":"ب","2027-01-04":"ب","2027-01-05":"ب","2027-01-06":"ج","2027-01-07":"ج","2027-01-08":"ج","2027-01-09":"ج","2027-01-10":"ج","2027-01-11":"أ","2027-01-12":"أ","2027-01-13":"أ","2027-01-14":"أ","2027-01-15":"أ","2027-01-16":"س","2027-01-17":"س","2027-01-18":"س","2027-01-19":"س","2027-01-20":"س","2027-01-21":"س","2027-01-22":"س","2027-01-23":"س","2027-01-24":"س","2027-01-25":"س","2027-01-26":"س","2027-01-27":"س","2027-01-28":"س","2027-01-29":"س","2027-01-30":"س","2027-01-31":"ب","2027-02-01":"ب","2027-02-02":"ب","2027-02-03":"ب","2027-02-04":"ب","2027-02-05":"ج","2027-02-06":"ج","2027-02-07":"ج","2027-02-08":"ج","2027-02-09":"ج","2027-02-10":"أ","2027-02-11":"أ","2027-02-12":"أ","2027-02-13":"أ","2027-02-14":"أ","2027-02-15":"ب","2027-02-16":"ب","2027-02-17":"ب","2027-02-18":"ب","2027-02-19":"ب","2027-02-20":"ج","2027-02-21":"ج","2027-02-22":"ج","2027-02-23":"ج","2027-02-24":"ج","2027-02-25":"أ","2027-02-26":"أ","2027-02-27":"أ","2027-02-28":"أ","2027-03-01":"أ","2027-03-02":"ب","2027-03-03":"ب","2027-03-04":"ب","2027-03-05":"ب","2027-03-06":"ب","2027-03-07":"ج","2027-03-08":"ج","2027-03-09":"ج","2027-03-10":"ج","2027-03-11":"ج","2027-03-12":"أ","2027-03-13":"أ","2027-03-14":"أ","2027-03-15":"أ","2027-03-16":"أ","2027-03-17":"ب","2027-03-18":"ب","2027-03-19":"ب","2027-03-20":"ب","2027-03-21":"ب","2027-03-22":"ج","2027-03-23":"ج","2027-03-24":"ج","2027-03-25":"ج","2027-03-26":"ج","2027-03-27":"أ","2027-03-28":"أ","2027-03-29":"أ","2027-03-30":"أ","2027-03-31":"أ","2027-04-01":"ب","2027-04-02":"ب","2027-04-03":"ب","2027-04-04":"ب","2027-04-05":"ب","2027-04-06":"ج","2027-04-07":"ج","2027-04-08":"ج","2027-04-09":"ج","2027-04-10":"ج","2027-04-11":"أ","2027-04-12":"أ","2027-04-13":"أ","2027-04-14":"أ","2027-04-15":"أ","2027-04-16":"ب","2027-04-17":"ب","2027-04-18":"ب","2027-04-19":"ب","2027-04-20":"ب","2027-04-21":"ج","2027-04-22":"ج","2027-04-23":"ج","2027-04-24":"ج","2027-04-25":"ج","2027-04-26":"أ","2027-04-27":"أ","2027-04-28":"أ","2027-04-29":"أ","2027-04-30":"أ"},"canals":{"أ":["سندسيس","الرواتب","القيسة","بشبيش","سنبارة","شيمي","ط الجديدة","ط الشرقية","جنابية الملاح"],"ب":["ميت الليت","الفاروقية","ميت السراج","حلق الجمل","السواقي الكبار","لومانة","السرجاني","جنابية شبين 9ب"],"ج":["سامول","ط الغربية","دخميس","الشهيدي","دمقش"],"س":[]}};
+const COL={'أ':'#2563eb','ب':'#059669','ج':'#d97706','س':'#64748b'};
+const CLS='س',LT=l=>l===CLS?'🔒':l,LBL=l=>l===CLS?'سدة شتوية':'دور '+l;
+const CLOSE_NOTE='<div class="t" style="margin-top:12px;line-height:1.7">🔒 قفل محكم لكل فروع الترع.<br>الترع الرئيسية اللي عليها محطات مياه شرب أو صناعة بتتفتح بالدرجات المناسبة والكافية.</div>';
+const DAYS=['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+const key=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const parse=k=>{const[y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d,12)};
+const add=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const diff=(a,b)=>Math.round((parse(key(b))-parse(key(a)))/864e5);
+const today=()=>{const t=new Date();t.setHours(12,0,0,0);return t};
+const short=d=>DAYS[d.getDay()]+' '+d.toLocaleDateString('ar-EG',{day:'numeric',month:'long'});
+const long=d=>d.toLocaleDateString('ar-EG',{day:'numeric',month:'long',year:'numeric'});
+const num=n=>n.toLocaleString('ar-EG');
+const dayWord=n=>n===1?'يوم':n===2?'يومين':(n<=10?num(n)+' أيام':num(n)+' يوم');
+
+// build rotations from day table
+const keys=Object.keys(D.days).sort();
+const R=[];
+for(const k of keys){const l=D.days[k];const last=R[R.length-1];
+ if(last&&last.l===l&&diff(last.e,parse(k))===1){last.e=parse(k)}else R.push({l,s:parse(k),e:parse(k)})}
+R.forEach(r=>r.n=diff(r.s,r.e)+1);
+const rotAt=d=>R.findIndex(r=>d>=r.s&&d<=r.e);
+const canalLetter={};for(const l in D.canals)D.canals[l].forEach(c=>canalLetter[c]=l);
+
+let cur=today();
+function chips(l,cls){return '<div class="chips '+(cls||'')+'">'+D.canals[l].map(c=>'<button class="chip" data-c="'+c+'">'+c+'</button>').join('')+'</div>'}
+
+function renderToday(){
+ const isT=key(cur)===key(today());
+ document.getElementById('dname').textContent=(isT?'النهارده ':'')+DAYS[cur.getDay()];
+ document.getElementById('ddate').textContent=long(cur);
+ document.getElementById('back').style.display=isT?'none':'block';
+ document.getElementById('pick').value=key(cur);
+ const i=rotAt(cur),hero=document.getElementById('hero');
+ if(i<0){hero.style.setProperty('--c','#475569');
+  hero.innerHTML='<div class="big">التاريخ ده مش موجود في الجدول</div><div class="t">الجدول من '+long(R[0].s)+' لحد '+long(R[R.length-1].e)+'</div>';
+  document.getElementById('nextc').innerHTML='<div class="empty">—</div>';document.getElementById('upc').innerHTML='';return}
+ const r=R[i],dn=diff(r.s,cur)+1,left=r.n-dn;
+ hero.style.setProperty('--c',COL[r.l]);
+ hero.innerHTML='<div class="row1"><div class="letter">'+LT(r.l)+'</div><div><div class="t">'+(isT?'الدور النهارده':'الدور في اليوم ده')+'</div><div class="big">'+(r.l===CLS?'قفل محكم — سدة شتوية':'دور '+r.l)+'</div><div class="t">اليوم '+num(dn)+' من '+num(r.n)+(left?' · فاضل '+dayWord(left):' · آخر يوم')+'</div></div></div>'+
+  '<div class="prog"><i style="width:'+(dn/r.n*100)+'%"></i></div>'+
+  '<div class="se"><div><small>'+(r.l===CLS?'أول يوم في السدة':'أول يوم في الدور')+'</small><b>'+short(r.s)+'</b></div><div><small>'+(r.l===CLS?'آخر يوم في السدة':'آخر يوم في الدور')+'</small><b>'+short(r.e)+'</b></div></div>'+
+  (r.l===CLS?CLOSE_NOTE:'<div class="t" style="margin-top:12px">الترع المفتوحة ('+num(D.canals[r.l].length)+')</div>'+chips(r.l));
+ const n=R[i+1],nc=document.getElementById('nextc');
+ if(n){const dd=diff(cur,n.s);
+  nc.innerHTML='<div class="next" style="--c:'+COL[n.l]+'"><div class="lt">'+LT(n.l)+'</div><div class="info"><b>'+(n.l===CLS?'قفل محكم — سدة شتوية':'دور '+n.l)+'</b><div>من '+short(n.s)+'<br>لحد '+short(n.e)+'</div></div><div class="cnt"><b>'+num(dd)+'</b><small>'+(dd===1?'بكرة':'يوم فاضل')+'</small></div></div>'+(n.l===CLS?'':chips(n.l,'dark'));
+ }else nc.innerHTML='<div class="empty">مفيش أدوار بعد كده في الجدول</div>';
+ let h='';R.slice(i).forEach((x,j)=>{h+='<div class="r'+(j===0?' now':'')+'"><div class="pill" style="--c:'+COL[x.l]+'">'+LT(x.l)+'</div><div class="x">'+short(x.s)+' ← '+short(x.e)+'<small>'+(x.l===CLS?'سدة شتوية · ':'')+dayWord(x.n)+(j===0?' · الحالي':'')+'</small></div></div>'});
+ document.getElementById('upc').innerHTML=h;
+}
+
+let sel=null;
+function canalInfo(c){
+ const l=canalLetter[c],t=today(),mine=R.filter(r=>r.l===l);
+ const now=mine.find(r=>t>=r.s&&t<=r.e);
+ const past=mine.filter(r=>r.e<t).pop();
+ const fut=mine.find(r=>r.s>t);
+ let h='<div class="res" style="--c:'+COL[l]+'"><div class="h"><div class="lt">'+l+'</div><div><b>'+c+'</b><small>دور '+l+' · مع '+num(D.canals[l].length-1)+' ترع تانية</small></div></div>';
+ if(now){const dn=diff(now.s,t)+1;h+='<div class="kv"><span>الحالة</span><b><span class="tag">مفتوحة دلوقتي</span></b></div>'+
+  '<div class="kv"><span>اتفتحت</span><b>'+short(now.s)+'</b></div><div class="kv"><span>تقفل بعد</span><b>'+short(now.e)+' (اليوم '+num(dn)+' من '+num(now.n)+')</b></div>'}
+ else h+='<div class="kv"><span>الحالة</span><b>مقفولة</b></div>';
+ if(past)h+='<div class="kv"><span>آخر مرة اتفتحت</span><b>'+short(past.s)+' ← '+short(past.e)+'<br><small style="color:var(--mut);font-weight:400">'+(diff(past.e,t)===1?'خلصت امبارح':'خلصت من '+dayWord(diff(past.e,t)))+'</small></b></div>';
+ if(fut){const dd=diff(t,fut.s);h+='<div class="kv"><span>الفتحة الجاية</span><b>'+short(fut.s)+' ← '+short(fut.e)+'<br><small style="color:var(--mut);font-weight:400">'+(dd===1?'بكرة':'بعد '+dayWord(dd))+'</small></b></div>'}
+ else h+='<div class="kv"><span>الفتحة الجاية</span><b>مش في الجدول</b></div>';
+ return h+'</div>';
+}
+function renderCanals(){
+ const q=document.getElementById('q').value.trim();
+ let g='';
+ for(const l of ['أ','ب','ج']){const list=D.canals[l].filter(c=>!q||c.includes(q));if(!list.length)continue;
+  g+='<div class="grp" style="--c:'+COL[l]+'"><div class="gh"><i></i>دور '+l+'</div>'+list.map(c=>'<button class="cbtn'+(c===sel?' on':'')+'" data-c="'+c+'">'+c+'</button>').join('')+'</div>'}
+ document.getElementById('groups').innerHTML=g||'<div class="empty">مفيش ترعة بالاسم ده</div>';
+ document.getElementById('result').innerHTML=sel?canalInfo(sel):'';
+}
+// التنقل بين الصفحات بيتسجل في الـ history، فزرار الرجوع في الموبايل بيرجع للصفحة اللي قبلها بدل ما يقفل التطبيق
+// موقع الـ GPS لصفحة الأملاك (اللي جوه iframe): الصفحة بتبعت طلب، والصفحة الرئيسية بتجيب الموقع وترجّعه
+(function(){const W={};
+ const pack=p=>({latitude:p.coords.latitude,longitude:p.coords.longitude,accuracy:p.coords.accuracy,altitude:p.coords.altitude,altitudeAccuracy:p.coords.altitudeAccuracy,heading:p.coords.heading,speed:p.coords.speed});
+ // مشاركة من صفحة الأملاك: التطبيق بيلقط prompt اللي بيبدأ بـ rbshare: ويفتح مشاركة أندرويد
+ window.addEventListener('message',e=>{const d=e.data;if(d&&d.rbshare&&location.protocol==='file:'){try{prompt('rbshare:'+(d.text||'')+'\u0001'+(d.img||''))}catch(x){}}});
+ // صورة الشاشة للمشاركة: بنبعت للتطبيق النص ومكان القص (بالبكسل) في عنوان الصفحة، والتطبيق (onReceivedTitle) بياخد الصورة ويفتح المشاركة
+ window.addEventListener('message',e=>{const d=e.data;if(!d||!d.rbshot||location.protocol!=='file:')return;
+  const f=document.getElementById('amf'),r=f.getBoundingClientRect(),k=window.devicePixelRatio||1;
+  const W=Math.floor(innerWidth*k)-1,H=Math.floor(innerHeight*k)-1;
+  let w=Math.round(r.width*k),h=Math.round(Math.min(r.height,r.width*1.25)*k);
+  let x=Math.round(r.left*k),y=Math.round((r.top+r.height/2)*k-h/2);
+  x=Math.max(0,x);y=Math.max(0,y);w=Math.min(w,W-x);h=Math.min(h,H-y);
+  const old=document.title;
+  document.title='rbshot:'+Date.now()+':'+String(d.text||'').replace(/\n/g,'⏎')+'‖'+[x,y,w,h].join(',');
+  setTimeout(()=>{document.title=old},1200);
+ });
+ window.addEventListener('message',e=>{const d=e.data;if(!d||!d.geo||!e.source)return;const src=e.source;
+  if(!navigator.geolocation){src.postMessage({geo:'err',id:d.id,code:2,message:'no geolocation'},'*');return}
+  const ok=p=>src.postMessage({geo:'pos',id:d.id,c:pack(p),t:p.timestamp},'*');
+  const er=x=>src.postMessage({geo:'err',id:d.id,code:x.code,message:x.message},'*');
+  if(d.geo==='watch')W[d.id]=navigator.geolocation.watchPosition(ok,er,d.opts);
+  else if(d.geo==='once')navigator.geolocation.getCurrentPosition(ok,er,d.opts);
+  else if(d.geo==='clear'&&W[d.id]!=null){navigator.geolocation.clearWatch(W[d.id]);delete W[d.id]}});
+})();
+let curV='v-fam';
+function showView(v){curV=v;showTab(v);if(v==='v-today')renderToday();if(v==='v-canals')renderCanals();scrollTo(0,0)}
+function go(v){if(v===curV)return;history.pushState({v},'');showView(v)}
+try{history.replaceState({v:'v-fam'},'')}catch(e){}
+window.addEventListener('popstate',e=>{const v=e.state&&e.state.v;if(v&&v!==curV)showView(v)});
+function goCanals(){go('v-canals')}
+function openCanal(c){sel=c;document.getElementById('q').value='';goCanals();renderCanals();scrollTo(0,0)}
+document.getElementById('gocan').onclick=()=>{goCanals();renderCanals();scrollTo(0,0)};
+document.getElementById('canback').onclick=()=>{if(history.state&&history.state.v==='v-canals')history.back();else go('v-today')};
+function showTab(v){const fid={'v-orneek':'orf','v-tathir':'ttf','v-amlak':'amf'}[v];if(fid){const f=document.getElementById(fid);if(!f.src&&!f.srcdoc)rbSubLoad(f)}document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id===v));
+ document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===(v==='v-canals'?'v-today':v)))}
+
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>go(b.dataset.v));
+document.body.addEventListener('click',e=>{const c=e.target.closest('[data-c]');if(c)openCanal(c.dataset.c)});
+document.getElementById('q').oninput=()=>{const q=document.getElementById('q').value.trim();
+ const m=Object.keys(canalLetter).filter(c=>c.includes(q));if(q&&m.length===1)sel=m[0];renderCanals()};
+document.getElementById('prev').onclick=()=>{cur=add(cur,-1);renderToday()};
+document.getElementById('next').onclick=()=>{cur=add(cur,1);renderToday()};
+document.getElementById('back').onclick=()=>{cur=today();renderToday()};
+const pk=document.getElementById('pick');
+document.getElementById('cal').onclick=()=>{try{pk.showPicker()}catch(e){pk.style.cssText='position:static;opacity:1;width:auto;height:auto';pk.focus()}};
+pk.onchange=e=>{if(e.target.value){cur=parse(e.target.value);renderToday()}};
+let lastT=key(today());
+function refresh(){const k=key(today());if(k!==lastT){if(key(cur)===lastT)cur=today();lastT=k}renderToday();if(sel)renderCanals()}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
+setInterval(refresh,60000);
+renderToday();
+</script>
+<script>(function(){
+const FH=document.getElementById("famhost");
+const FR=FH.attachShadow({mode:"open"});
+FR.innerHTML="<style>:host{display:block}\n\n  :host{\n    --bg:#f3f6f9; --card:#fff; --ink:#14212e; --muted:#6b7a89; --line:#e3e9ef;\n    --front:#1f6fb2; --back:#16a085; --up:#2e7d32; --down:#c0392b;\n  }\n  @media (prefers-color-scheme: dark){\n    :host{ --bg:#0f161d; --card:#17212b; --ink:#e8eef4; --muted:#93a3b3; --line:#26323e;\n      --front:#5aa9ec; --back:#3ccfae; --up:#7bd88a; --down:#ff7b6b; }\n  }\n  *{box-sizing:border-box}\n  .fbody{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,'Segoe UI',Tahoma,sans-serif;font-size:15px;line-height:1.5}\n  .wrap{max-width:560px;margin:0 auto;padding:16px 14px 40px}\n  h1{margin:4px 0 14px;font-weight:800;line-height:1.2}\n  .t-main{font-size:30px}\n  .t-small{font-size:15px;font-weight:600;color:var(--muted)}\n  .sub{color:var(--ink);font-size:16px;font-weight:700;margin-bottom:14px}\n  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}\n  .now{display:grid;grid-template-columns:1fr 1fr;gap:10px}\n  .big{border-radius:12px;padding:10px 12px;background:color-mix(in srgb,var(--front) 9%,transparent)}\n  .big.b{background:color-mix(in srgb,var(--back) 10%,transparent)}\n  .lbl{font-size:13px;color:var(--muted);font-weight:600}\n  .val{font-size:34px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.15}\n  .big .val{color:var(--front)} .big.b .val{color:var(--back)}\n  .delta{font-size:13px;font-weight:700}\n  .delta.up{color:var(--up)} .delta.down{color:var(--down)} .delta.flat{color:var(--muted)}\n  .when{grid-column:1/-1;color:var(--muted);font-size:13px}\n  .rd{display:flex;align-items:center;justify-content:space-between;gap:10px}\n  .tm{text-align:left;border-inline-start:1px solid color-mix(in srgb,var(--back) 30%,transparent);padding-inline-start:12px}\n  .tm .hh{font-size:26px;font-weight:800;color:var(--ink);line-height:1.2;white-space:nowrap}\n  .tm .wd{font-size:14px;font-weight:700;color:var(--ink);margin-top:2px}\n  .tm .dt{font-size:13px;color:var(--muted);white-space:nowrap}\n  .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px}\n  .stat{border:1px solid var(--line);border-radius:10px;padding:6px 8px;text-align:center}\n  .stat b{display:block;font-size:17px;font-variant-numeric:tabular-nums}\n  .stat span{font-size:12px;color:var(--muted)}\n  .legend{display:flex;gap:14px;font-size:13px;color:var(--muted);margin-bottom:4px}\n  .fold{padding:0;overflow:hidden}\n  .fhead{width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px;font:inherit;font-size:16px;font-weight:800;color:var(--ink);background:transparent;border:0;padding:14px;cursor:pointer;text-align:right}\n  .fhead i{font-style:normal;color:var(--muted);transition:transform .2s}\n  .fhead[aria-expanded=\"true\"] i{transform:rotate(180deg)}\n  .fbody2{padding:0 10px 12px}\n  .msum{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:8px;text-align:center}\n  .msum div{border:1px solid var(--line);border-radius:10px;padding:6px 4px}\n  .msum b{display:block;font-size:17px;font-variant-numeric:tabular-nums}\n  .msum span{font-size:11.5px;color:var(--muted)}\n  td.up{color:var(--up);font-weight:700} td.down{color:var(--down);font-weight:700}\n  tr.wk td{background:color-mix(in srgb,var(--muted) 6%,transparent)}\n  #monRows td{padding:7px 3px;white-space:nowrap} #monRows td:first-child{white-space:nowrap;font-size:13px}\n  .legend i{display:inline-block;width:12px;height:3px;border-radius:2px;vertical-align:middle;margin-left:5px}\n  svg{width:100%;height:auto;display:block}\n  table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}\n  th,td{padding:8px 6px;text-align:center;border-bottom:1px solid var(--line);font-size:14px}\n  th{color:var(--muted);font-weight:600;font-size:13px}\n  td.f{color:var(--front);font-weight:700} td.bk{color:var(--back);font-weight:700}\n  tr.gap td{color:var(--muted);font-size:12px;background:color-mix(in srgb,var(--muted) 6%,transparent)}\n  .up-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:12px;border-radius:12px;border:1.5px dashed var(--front);color:var(--front);font-weight:700;font-family:inherit;font-size:15px;background:transparent;cursor:pointer}\n  .msg{font-size:13px;color:var(--muted);margin-top:8px;min-height:1em}\n  .msg.err{color:var(--down)}\n  .empty{color:var(--muted);text-align:center;padding:18px 6px}\n  .note{font-size:12px;color:var(--muted);text-align:center;margin-top:6px}\n  .saved{font-size:12px;margin-top:4px;color:var(--muted);min-height:1.2em}\n  .saved.ok{color:var(--up)} .saved.edit{color:var(--down)}\n  .target{display:grid;grid-template-columns:1fr 1fr;gap:10px}\n  .tbox{border:1px solid var(--line);border-radius:12px;padding:10px 12px;text-align:center}\n  .tbox .lbl{margin-bottom:4px}\n  .tbox input{width:100%;font:inherit;font-size:28px;font-weight:800;text-align:center;font-variant-numeric:tabular-nums;color:var(--ink);background:transparent;border:1.5px solid var(--line);border-radius:10px;padding:4px 6px;direction:ltr}\n  .tbox input:focus{outline:none;border-color:var(--back)}\n  .dval{direction:ltr;unicode-bidi:isolate;font-size:28px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.3}\n  .dval.up{color:var(--up)} .dval.down{color:var(--down)} .dval.flat{color:var(--muted)}\n  .dsub{font-size:12px;color:var(--muted)}\n  .shr{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;font-size:12px;color:var(--muted)}\n  .shr button{font:inherit;font-size:18px;line-height:1;border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:10px;padding:5px 9px;cursor:pointer}\n  .keyp{margin-top:8px;border-top:1px dashed var(--line);padding-top:8px}\n  .keyp input{width:100%;font:inherit;font-size:14px;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;background:transparent;color:var(--ink);margin:4px 0}\n  .keyb{display:flex;gap:8px}.keyb button{flex:1;font:inherit;font-weight:700;padding:8px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}\n  .keyb button:first-child{background:var(--back);color:#fff;border-color:var(--back)}\n\n.fbody{min-height:100%}</style><div class=\"fbody\">\n<div class=\"wrap\">\n  <h1><span class=\"t-main\">فم الملاح</span> <span class=\"t-small\">— آخر 24 ساعة</span></h1>\n\n  <div class=\"card\" id=\"nowCard\"><div class=\"empty\" id=\"loading\">جارِ تحميل القراءات…</div></div>\n\n  <div class=\"card\">\n    <div class=\"target\">\n      <div class=\"tbox\"><div class=\"lbl\">المنسوب المقرر</div><input id=\"req\" type=\"number\" inputmode=\"decimal\" step=\"0.01\" placeholder=\"0.00\" enterkeyhint=\"done\"><div class=\"saved\" id=\"savedNote\">&nbsp;</div></div>\n      <div class=\"tbox\"><div class=\"lbl\">الفرق عن التليمتري</div><div class=\"dval flat\" id=\"diff\">—</div><div class=\"dsub\" id=\"diffSub\">&nbsp;</div></div>\n    </div>\n    <div class=\"shr\"><span id=\"shrNote\">المقرر مشترك بين كل اللي معاهم التطبيق</span><button id=\"keyBtn\" type=\"button\" aria-label=\"مفتاح التعديل\">⚙</button></div>\n    <div class=\"keyp\" id=\"keyPanel\" hidden>\n      <div class=\"lbl\">مفتاح التعديل — نفس مفتاح «مناسيب الغربية» (github_pat_…)</div>\n      <input id=\"keyIn\" type=\"password\" placeholder=\"github_pat_…\" autocomplete=\"off\" dir=\"ltr\">\n      <div class=\"keyb\"><button id=\"keySave\" type=\"button\">حفظ</button><button id=\"keyDel\" type=\"button\">مسح المفتاح</button></div>\n      <div class=\"saved\" id=\"keyNote\">&nbsp;</div>\n    </div>\n  </div>\n\n  <div class=\"card\" id=\"chartCard\" hidden>\n    <div class=\"legend\"><span><i style=\"background:var(--back)\"></i>منسوب الخلف (متر)</span><span><i style=\"background:var(--front);opacity:.45\"></i>الأمام (مقياسه يمين)</span><span id=\"reqLeg\" hidden><i style=\"background:repeating-linear-gradient(90deg,#f5b800 0 5px,transparent 5px 8px)\"></i>المنسوب المقرر</span></div>\n    <svg id=\"chart\" style=\"direction:ltr\" viewBox=\"0 0 520 240\" role=\"img\" aria-label=\"منحنى منسوب الأمام والخلف\"></svg>\n  </div>\n\n  <div class=\"card fold\" id=\"tableCard\" hidden>\n    <button type=\"button\" class=\"fhead\" id=\"dayBtn\" aria-expanded=\"false\"><span>📋 قراءات آخر 24 ساعة</span><i>▾</i></button>\n    <div class=\"fbody2\" id=\"dayBody\" hidden>\n      <table><thead><tr><th>التاريخ</th><th>الساعة</th><th>الخلف</th><th>فرق الخلف</th><th>الأمام</th></tr></thead><tbody id=\"rows\"></tbody></table>\n    </div>\n  </div>\n\n  <div class=\"card fold\" id=\"monthCard\" hidden>\n    <button type=\"button\" class=\"fhead\" id=\"monBtn\" aria-expanded=\"false\"><span>📅 التقرير الشهري · منسوب الخلف اليومي</span><i>▾</i></button>\n    <div class=\"fbody2\" id=\"monBody\" hidden>\n      <table><thead><tr><th>اليوم</th><th>متوسط الخلف</th><th>المقرر</th><th>الفرق</th><th>الأمام</th></tr></thead><tbody id=\"monRows\"></tbody></table>\n      <div class=\"note\" id=\"monNote\"></div>\n    </div>\n  </div>\n\n  <button id=\"refresh\" class=\"up-btn\" style=\"margin-bottom:8px\">↻ تحديث</button>\n  <div class=\"note\" id=\"live\"></div>\n\n</div>\n\n</div>";
+
+const $ = s => FR.querySelector(s);
+const pad = n => String(n).padStart(2,'0');
+const fmt = v => (v==null ? '—' : Number(v).toFixed(2));
+// المنسوب المقرر: بيتحفظ لما تضغط Enter (localStorage fam_req)، والفرق = قراءة الخلف (التليمتري) − المقرر
+let current=null, savedReq='';
+try{ savedReq=localStorage.getItem('fam_req')||''; }catch(e){}
+function updateDiff(){
+  const el=$('#diff'), sub=$('#diffSub');
+  const t=parseFloat((savedReq||'').replace(',','.'));
+  if(!isFinite(t)||current==null){ el.className='dval flat'; el.textContent='—'; sub.innerHTML='&nbsp;'; return; }
+  const cm=Math.round((current-t)*100);
+  if(cm===0){ el.className='dval flat'; el.textContent='0 سم'; sub.textContent='التليمتري = المقرر'; return; }
+  el.className='dval '+(cm>0?'up':'down');
+  el.textContent=(cm>0?'+':'−')+(Math.abs(cm)/100).toFixed(2);
+  sub.textContent=cm>0?`التليمتري أعلى من المقرر بـ ${cm} سم`:`التليمتري أقل من المقرر بـ ${-cm} سم`;
+}
+// في التطبيق: المنسوب المقرر بيتكتب في عنوان الصفحة («…|req=2.40») عشان إشعار الساعة يقراه
+function syncTitle(){ if(location.protocol!=='file:') return; const t=document.title.split('|req=')[0]; document.title=t+'|req='+(isFinite(parseFloat(savedReq))?parseFloat(savedReq):''); }
+function showSaved(){ syncTitle(); const lg=$('#reqLeg'); if(lg) lg.hidden=!isFinite(parseFloat(savedReq)); const r=$('#req'),n=$('#savedNote'); r.value=savedReq; if(savedReq){ n.className='saved ok'; n.textContent='✓ محفوظ'; } else { n.className='saved'; n.textContent='اكتب الرقم واضغط Enter'; } }
+// ===== المقرر المشترك: ملف fam_req.json في مستودع awefky94/fam-elmallah. أي حد بيقراه، والتعديل محتاج مفتاح GitHub (⚙) بيتحفظ على الموبايل بس
+const REQ_API='https://api.github.com/repos/awefky94/fam-elmallah/contents/fam_req.json';
+const REQ_RAW='https://raw.githubusercontent.com/awefky94/fam-elmallah/main/fam_req.json';
+let reqInfo=null; try{ reqInfo=JSON.parse(localStorage.getItem('fam_req_info')||'null'); }catch(e){}
+const tok=()=>{ try{ return localStorage.getItem('fm_tok')||''; }catch(e){ return ''; } };
+const stamp=t=>{ try{ return new Date(t).toLocaleString('ar-EG-u-nu-latn',{day:'numeric',month:'numeric',hour:'numeric',minute:'2-digit'}); }catch(e){ return ''; } };
+function shrNote(txt,cls){ const n=$('#shrNote'); n.textContent=txt; n.style.color=cls==='err'?'var(--down)':cls==='ok'?'var(--up)':''; }
+function showShared(){ shrNote(reqInfo&&reqInfo.updated?('المقرر مشترك · آخر تعديل '+stamp(reqInfo.updated)):'المقرر مشترك بين كل اللي معاهم التطبيق'); }
+function applyReq(v,info){
+  if(v===savedReq && JSON.stringify(info)===JSON.stringify(reqInfo)) return;
+  savedReq=v; reqInfo=info;
+  if(v!=='') addLog([{t:(info&&info.updated)||new Date().toISOString(),v:v}]);
+  try{ localStorage.setItem('fam_req',savedReq); localStorage.setItem('fam_req_info',JSON.stringify(info)); }catch(e){}
+  showSaved(); updateDiff(); if(lastPts) drawChart(lastPts); showShared();
+  try{ renderMonth(mergeHist([])); }catch(e){}
+}
+async function fetchReq(){
+  const tm=()=>AbortSignal.timeout?AbortSignal.timeout(15e3):undefined;
+  let j=null;
+  try{ const r=await fetch(REQ_API+'?ref=main&t='+Date.now(),{signal:tm(),cache:'no-store',headers:{'Accept':'application/vnd.github.raw+json'}}); if(r.status===404){ showShared(); return; } if(!r.ok) throw 0; j=await r.json(); }
+  catch(e){ try{ const r=await fetch(REQ_RAW+'?t='+Date.now(),{signal:tm(),cache:'no-store'}); if(!r.ok) throw 0; j=await r.json(); }catch(_){ showShared(); return; } }
+  if(j && typeof j.req==='string') applyReq(j.req,{updated:j.updated||null});
+}
+async function publishReq(v){
+  const k=tok(), H={'Authorization':'Bearer '+k,'Accept':'application/vnd.github+json'};
+  let sha;
+  const g=await fetch(REQ_API+'?ref=main&t='+Date.now(),{headers:H,cache:'no-store'});
+  if(g.ok) sha=(await g.json()).sha; else if(g.status!==404) throw new Error(g.status===401?'المفتاح غلط أو انتهى':'GitHub '+g.status);
+  const body={req:v,updated:new Date().toISOString()};
+  const c=btoa(unescape(encodeURIComponent(JSON.stringify(body,null,1))));
+  const p=await fetch(REQ_API,{method:'PUT',headers:Object.assign({'Content-Type':'application/json'},H),body:JSON.stringify({message:'المنسوب المقرر لفم الملاح: '+(v||'—'),content:c,sha:sha,branch:'main'})});
+  if(!p.ok) throw new Error(p.status===401||p.status===403?'المفتاح مالوش صلاحية كتابة':'GitHub '+p.status);
+  return body;
+}
+async function saveReq(){
+  const r=$('#req'), v=r.value.trim().replace(',','.');
+  if(v!=='' && !isFinite(parseFloat(v))) return;
+  r.blur();
+  if(!tok()){ r.value=savedReq; showSaved(); shrNote('التعديل محتاج مفتاح — اضغط ⚙','err'); return; }
+  shrNote('⟳ بيتنشر لكل اللي معاهم التطبيق…');
+  try{ const b=await publishReq(v); applyReq(v,{updated:b.updated}); shrNote('✓ اتنشر للكل · '+stamp(b.updated),'ok'); }
+  catch(e){ r.value=savedReq; showSaved(); shrNote('مقدرتش أنشر: '+(e.message||'مفيش نت'),'err'); }
+}
+(function(){
+  const p=$('#keyPanel'), kn=$('#keyNote');
+  $('#keyBtn').addEventListener('click',()=>{ p.hidden=!p.hidden; kn.className='saved'; kn.textContent=tok()?'✓ فيه مفتاح محفوظ على الموبايل ده':'من غير مفتاح تقدر تشوف المقرر بس'; });
+  $('#keyDel').addEventListener('click',()=>{ try{ localStorage.removeItem('fm_tok'); }catch(e){} $('#keyIn').value=''; kn.className='saved'; kn.textContent='اتمسح المفتاح'; });
+  $('#keySave').addEventListener('click',async()=>{ const k=$('#keyIn').value.trim(); if(!k) return; kn.className='saved'; kn.textContent='⟳ بيتأكد من المفتاح…';
+    try{ const r=await fetch('https://api.github.com/repos/awefky94/fam-elmallah',{headers:{'Authorization':'Bearer '+k,'Accept':'application/vnd.github+json'},cache:'no-store'});
+      if(!r.ok) throw 0; const j=await r.json(); if(j.permissions&&j.permissions.push===false){ kn.className='saved edit'; kn.textContent='المفتاح شغال بس من غير صلاحية كتابة'; return; }
+      try{ localStorage.setItem('fm_tok',k); }catch(e){} $('#keyIn').value=''; kn.className='saved ok'; kn.textContent='✓ المفتاح شغال — اكتب المقرر واضغط Enter';
+    }catch(e){ kn.className='saved edit'; kn.textContent='المفتاح مش شغال (أو مفيش نت)'; } });
+  showShared();
+})();
+(function(){ const r=$('#req'), n=$('#savedNote');
+  r.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.keyCode===13){ e.preventDefault(); saveReq(); } });
+  r.addEventListener('input',()=>{ if(r.value.trim()!==savedReq){ n.className='saved edit'; n.textContent='اضغط Enter للحفظ'; } else showSaved(); });
+  r.addEventListener('blur',()=>{ setTimeout(showSaved,0); });
+  showSaved(); })();
+let db = null, latest = [];
+
+function keyOf(d,h){ return d + '_' + pad(h); }
+function dayLabel(d){ const [y,m,dd]=d.split('-'); return dd+'/'+m; }
+function hourLabel(h){ h=+h; const s=h<12?'ص':'م'; const x=h%12||12; return x+' '+s; }
+function cleanNum(t){ t=(t||'').trim(); if(!t) return null; const n=parseFloat(t.replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c))); if(!isFinite(n)||n>=100) return null; return n; }
+
+function deltaHTML(cur, prev){
+  if(cur==null||prev==null) return '<span class="delta flat">—</span>';
+  const d=Math.round((cur-prev)*100);
+  if(d===0) return '<span class="delta flat">ثابت</span>';
+  return d>0 ? `<span class="delta up">▲ ${d} سم</span>` : `<span class="delta down">▼ ${-d} سم</span>`;
+}
+
+function render(list){
+  // list: newest first
+  latest = list;
+  if(!list.length){
+    $('#nowCard').innerHTML='<div class="empty">لسه مفيش قراءات. ارفع ملف الإيميل من تحت، أو استنى التحديث الجاي.</div>';
+    $('#chartCard').hidden=true; $('#tableCard').hidden=true; return;
+  }
+  const L=list[0], P=list[1];
+  const [yy,mm,dd]=L.d.split('-').map(Number), dt=new Date(yy,mm-1,dd);
+  const wd=dt.toLocaleDateString('ar-EG-u-nu-latn',{weekday:'long'});
+  const full=dt.toLocaleDateString('ar-EG-u-nu-latn',{day:'numeric',month:'long',year:'numeric'});
+  const hh=(+L.h%12||12)+':00 '+(+L.h<12?'ص':'م');
+  const bk=list.map(r=>r.b).filter(v=>v!=null);
+  const mx=bk.length?Math.max(...bk):null, mn=bk.length?Math.min(...bk):null;
+  const withB=list.filter(r=>r.b!=null), oldest=withB[withB.length-1];
+  const tot = (L.b!=null&&oldest&&withB.length>1)? Math.round((L.b-oldest.b)*100) : null;
+  $('#nowCard').innerHTML=`
+    <div class="now">
+      <div class="big b rd" style="grid-column:1/-1">
+        <div><div class="lbl">الخلف</div><div class="val" style="font-size:44px">${fmt(L.b)}</div>${deltaHTML(L.b,P&&P.b)}</div>
+        <div class="tm"><div class="hh">${hh}</div><div class="wd">${wd}</div><div class="dt">${full}</div></div>
+      </div>
+      <div class="when">الأمام: <b style="color:var(--front)">${fmt(L.f)}</b></div>
+    </div>
+`;
+  current=L.b; updateDiff();
+  drawChart([...list].reverse());
+  let html='';
+  list.forEach((r,i)=>{
+    const p=list[i+1];
+    html+=`<tr><td>${dayLabel(r.d)}</td><td>${hourLabel(r.h)}</td><td class="bk">${fmt(r.b)}</td><td>${deltaHTML(r.b,p&&p.b)}</td><td class="f" style="font-weight:400">${fmt(r.f)}</td></tr>`;
+  });
+  $('#rows').innerHTML=html;
+  $('#chartCard').hidden=false; $('#tableCard').hidden=false;
+}
+
+let lastPts=null;
+function drawChart(pts){
+  lastPts=pts;
+  const W=520,H=240,l=44,r=44,t=14,b=30;
+  const vals=pts.map(p=>p.b).filter(v=>v!=null);
+  if(!vals.length){ $('#chart').innerHTML=''; return; }
+  // المنسوب المقرر: خط أصفر متقطع، والمقياس بيتوسع عشان يبان
+  const reqV=parseFloat((savedReq||'').replace(',','.'));
+  let lo=Math.min(...vals), hi=Math.max(...vals);
+  if(isFinite(reqV)){ lo=Math.min(lo,reqV); hi=Math.max(hi,reqV); }
+  if(hi-lo<0.005){ lo-=0.01; hi+=0.01; }
+  const span=Math.round((hi-lo)*100);
+  const ticks=[];
+  if(span<=8){ for(let c=Math.round(lo*100); c<=Math.round(hi*100); c++) ticks.push(c/100); }
+  else { for(let k=0;k<=4;k++) ticks.push(lo+(hi-lo)*k/4); }
+  const n=pts.length, x=i=> n<2 ? (l+W-r)/2 : l+(W-l-r)*i/(n-1);
+  const y=v=> t+(H-t-b)*(1-(v-lo)/(hi-lo));
+  const css=getComputedStyle(FH);
+  const cF=css.getPropertyValue('--front').trim(), cB=css.getPropertyValue('--back').trim(), cL=css.getPropertyValue('--line').trim(), cM=css.getPropertyValue('--muted').trim();
+  let s='';
+  for(const v of ticks){ const yy=y(v); s+=`<line x1="${l}" x2="${W-r}" y1="${yy}" y2="${yy}" stroke="${cL}"/><text x="${l-6}" y="${yy+4}" font-size="11" fill="${cM}" text-anchor="end" font-family="sans-serif">${v.toFixed(2)}</text>`; }
+  const step=Math.max(1,Math.ceil(n/8));
+  pts.forEach((p,i)=>{ if(i%step===0||i===n-1) s+=`<text x="${x(i)}" y="${H-8}" font-size="11" fill="${cM}" text-anchor="middle" font-family="sans-serif">${p.h}</text>`; });
+  const line=(key,c,yf,op,sw)=>{ yf=yf||y; op=op||1; sw=sw||2.5; let d='',on=false; pts.forEach((p,i)=>{ if(p[key]==null){on=false;return;} d+=(on?'L':'M')+x(i).toFixed(1)+' '+yf(p[key]).toFixed(1)+' '; on=true; });
+    let dots=pts.map((p,i)=>p[key]==null?'':`<circle cx="${x(i)}" cy="${yf(p[key])}" r="${i===n-1?(op<1?3:4):(op<1?1.8:2.5)}" fill="${c}"/>`).join('');
+    return `<g opacity="${op}"><path d="${d}" fill="none" stroke="${c}" stroke-width="${sw}" stroke-linejoin="round" stroke-linecap="round"/>${dots}</g>`; };
+  // الأمام: خط خافت بمقياس لوحده (الأرقام على اليمين)
+  const fv=pts.map(p=>p.f).filter(v=>v!=null);
+  if(fv.length){ let flo=Math.min(...fv), fhi=Math.max(...fv); if(fhi-flo<0.02){ const m=(fhi+flo)/2; flo=m-0.01; fhi=m+0.01; }
+    const yf=v=> t+(H-t-b)*(1-(v-flo)/(fhi-flo));
+    for(const v of [flo,(flo+fhi)/2,fhi]) s+=`<text x="${W-r+6}" y="${yf(v)+4}" font-size="10.5" fill="${cF}" opacity=".6" text-anchor="start" font-family="sans-serif">${v.toFixed(2)}</text>`;
+    s+=line('f',cF,yf,.38,2); }
+  if(isFinite(reqV)){ const yr=y(reqV).toFixed(1);
+    s+=`<line x1="${l}" x2="${W-r}" y1="${yr}" y2="${yr}" stroke="#f5b800" stroke-width="2.5" stroke-dasharray="8 6"/>`+
+       `<text x="${W-r-4}" y="${(+yr)-6}" font-size="12" font-weight="700" fill="#e0a800" text-anchor="end" font-family="sans-serif">المقرر ${reqV.toFixed(2)}</text>`; }
+  s+=line('b',cB);
+  $('#chart').innerHTML=s;
+}
+
+function parseFile(text){
+  const doc=new DOMParser().parseFromString(text,'text/html');
+  for(const tr of doc.querySelectorAll('tr')){
+    const c=[...tr.cells].map(td=>td.textContent.trim());
+    if(c.length>=6 && c[1]==='فم الملاح'){
+      const h=parseInt(c[2],10), d=c[3];
+      if(!/^\d{4}-\d{2}-\d{2}$/.test(d)||!(h>=0&&h<=23)) return null;
+      return {d,h,f:cleanNum(c[4]),b:cleanNum(c[5])};
+    }
+  }
+  return null;
+}
+
+const SRC='https://raw.githubusercontent.com/awefky94/fam-elmallah/main/data.json';
+const API='https://api.github.com/repos/awefky94/fam-elmallah/contents/data.json?ref=main';
+function showStatus(txt){ $('#live').textContent=txt; }
+// ===== سجل القراءات على الموبايل (لحد 40 يوم) عشان التقرير الشهري، لأن data.json ممكن يكون فيه أيام قليلة بس
+function mergeHist(rs){
+  let h={}; try{ h=JSON.parse(localStorage.getItem('fm_hist')||'{}'); }catch(e){}
+  (rs||[]).forEach(r=>{ if(r&&r.k&&r.d) h[r.k]={k:r.k,d:r.d,h:r.h,b:r.b,f:r.f}; });
+  const lim=new Date(Date.now()-40*864e5).toISOString().slice(0,10);
+  Object.keys(h).forEach(k=>{ if(h[k].d<lim) delete h[k]; });
+  try{ localStorage.setItem('fm_hist',JSON.stringify(h)); }catch(e){}
+  return Object.values(h);
+}
+let monthRows=[];
+// ===== المقرر في كل يوم: من سجل تعديلات fam_req.json على GitHub (رسالة كل تعديل فيها الرقم) + سجل محلي على الموبايل
+const LOG_API='https://api.github.com/repos/awefky94/fam-elmallah/commits?path=fam_req.json&per_page=100';
+const localDay=t=>{ const x=new Date(t); return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0'); };
+function reqLog(){ let a=[]; try{ a=JSON.parse(localStorage.getItem('fam_req_log')||'[]'); }catch(e){} return a; }
+function addLog(items){
+  const m={}; reqLog().concat(items).forEach(e=>{ if(e&&e.t) m[e.t]={t:e.t,v:e.v}; });
+  const a=Object.values(m).sort((x,y)=>x.t<y.t?-1:1).slice(-400);
+  try{ localStorage.setItem('fam_req_log',JSON.stringify(a)); }catch(e){}
+}
+let logAt=0;
+async function fetchReqLog(){
+  if(Date.now()-logAt<30*60*1000) return; logAt=Date.now();
+  try{
+    const r=await fetch(LOG_API+'&t='+Date.now(),{cache:'no-store',signal:AbortSignal.timeout?AbortSignal.timeout(15e3):undefined,headers:{'Accept':'application/vnd.github+json'}});
+    if(!r.ok) throw 0;
+    const js=await r.json(), items=[];
+    js.forEach(c=>{ const msg=(c.commit&&c.commit.message)||'', t=c.commit&&(c.commit.committer||c.commit.author||{}).date;
+      const m=msg.match(/المقرر[^:]*:\s*([0-9٠-٩]+(?:[.,][0-9٠-٩]+)?)/); if(t&&m) items.push({t,v:m[1].replace(/[٠-٩]/g,ch=>'٠١٢٣٤٥٦٧٨٩'.indexOf(ch)).replace(',','.')}); });
+    if(items.length){ addLog(items); renderMonth(mergeHist([])); }
+  }catch(e){ logAt=0; }
+}
+function reqOn(d,log){ let v=null; for(const e of log){ if(localDay(e.t)<=d) v=e.v; else break; } return v; }
+function renderMonth(all){
+  const by={};
+  all.forEach(r=>{ if(r.b==null||!isFinite(r.b)) return; (by[r.d]=by[r.d]||[]).push(r); });
+  const days=Object.keys(by).sort().reverse().slice(0,31);
+  monthRows=days; const card=$('#monthCard');
+  if(!days.length){ card.hidden=true; return; }
+  card.hidden=false;
+  const log=reqLog().slice().sort((x,y)=>x.t<y.t?-1:1);
+  const WD=['الأحد','الاتنين','التلات','الأربع','الخميس','الجمعة','السبت'];
+  let html='', sum=0, n=0, up=0, dn=0, eq=0;
+  days.forEach(d=>{
+    const v=by[d].map(r=>r.b), avg=v.reduce((a,b)=>a+b,0)/v.length; sum+=avg; n++;
+    const fv=by[d].map(r=>r.f).filter(x=>x!=null&&isFinite(x)), favg=fv.length?fv.reduce((a,b)=>a+b,0)/fv.length:null;
+    const [y,m,dd]=d.split('-').map(Number), wd=new Date(Date.UTC(y,m-1,dd)).getUTCDay();
+    const rq=reqOn(d,log), t=rq!=null?parseFloat(rq):NaN;
+    let rc='<td style="color:var(--muted)">—</td>', dc='<td style="color:var(--muted)">—</td>';
+    if(isFinite(t)){ rc=`<td>${t.toFixed(2)}</td>`; const cm=Math.round((avg-t)*100);
+      if(cm===0){ dc='<td>0</td>'; eq++; } else { dc=`<td class="${cm>0?'up':'down'}" dir="ltr">${cm>0?'+':'−'}${Math.abs(cm)} سم</td>`; cm>0?up++:dn++; } }
+    html+=`<tr class="${wd===5?'wk':''}"><td>${WD[wd]} ${dd}/${m}</td><td class="bk">${avg.toFixed(2)}</td>${rc}${dc}<td class="f" style="font-weight:400">${favg==null?'—':favg.toFixed(2)}</td></tr>`;
+  });
+  $('#monRows').innerHTML=html;
+  const first=days[days.length-1], last=days[0];
+  $('#monNote').textContent='من '+first.split('-').reverse().join('/')+' لحد '+last.split('-').reverse().join('/')+' ('+days.length+' يوم). '+
+    (days.length<28?'الأيام بتتجمع من يوم ما التطبيق بدأ يحفظ القراءات، والشهر هيكمل مع الوقت. ':'')+
+    '«المقرر» = المنسوب المقرر اللي كان شغال في اليوم ده (آخر تعديل لحد آخر اليوم)، و«الفرق» = متوسط اليوم − المقرر بتاعه.';
+  fetchReqLog();
+}
+function fold(btn,body){ btn.addEventListener('click',()=>{ const o=body.hidden; body.hidden=!o; btn.setAttribute('aria-expanded',o?'true':'false'); }); }
+fold($('#dayBtn'),$('#dayBody')); fold($('#monBtn'),$('#monBody'));
+function useData(j, fromCache){
+  const list=(j.readings||[]).slice().sort((a,b)=>a.k<b.k?1:-1).slice(0,24);
+  render(list);
+  try{ renderMonth(mergeHist(j.readings)); }catch(e){}
+  let up='';
+  if(j.updated){ try{ up=new Date(j.updated).toLocaleString('ar-EG',{day:'numeric',month:'numeric',hour:'numeric',minute:'2-digit'}); }catch(e){} }
+  showStatus((fromCache?'⚠ مفيش نت — بيانات محفوظة. ':'● ')+(up?'آخر تحديث للبيانات: '+up:''));
+}
+async function load(){
+  fetchReq();
+  showStatus('جارِ التحديث…');
+  try{
+    let j=null;
+    try{
+      const r=await fetch(API,{signal:AbortSignal.timeout?AbortSignal.timeout(15000):undefined,cache:'no-store',headers:{'Accept':'application/vnd.github.raw+json'}});
+      if(!r.ok) throw new Error(r.status);
+      j=await r.json();
+    }catch(e1){
+      const r=await fetch(SRC+'?t='+Date.now(),{signal:AbortSignal.timeout?AbortSignal.timeout(15000):undefined,cache:'no-store'});
+      if(!r.ok) throw new Error(r.status);
+      j=await r.json();
+    }
+    try{ localStorage.setItem('fm_data',JSON.stringify(j)); }catch(e){}
+    useData(j,false);
+  }catch(e){
+    let c=null; try{ c=JSON.parse(localStorage.getItem('fm_data')||'null'); }catch(_){}
+    if(c) useData(c,true);
+    else { $('#nowCard').innerHTML='<div class="empty">مش قادر يوصل للبيانات. اتأكد إن النت شغال واضغط تحديث.</div>'; showStatus(''); }
+  }
+}
+$('#refresh').addEventListener('click',load);
+document.addEventListener('visibilitychange',()=>{ if(!document.hidden) load(); });
+setInterval(load,5*60*1000);
+load();
+
+})();</script>
+<!--__RB_OK__-->
+<script>
+// ===== التحديث التلقائي: كل ما التطبيق يتفتح بيشوف app/manifest.json على GitHub، ولو فيه نسخة أحدث بينزّلها ويحفظها على الموبايل
+(function(){
+  var PAGE_V = 45, APK_V = 45;
+  var API = 'https://api.github.com/repos/awefky94/fam-elmallah/contents/app/manifest.json?ref=main';
+  var RAW = 'https://raw.githubusercontent.com/awefky94/fam-elmallah/main/app/';
+  var L; try { L = localStorage; } catch (e) { return; }
+  // النسخة دي اشتغلت كويس (اللودر بيستخدمها عشان ما يفضلش يفتح نسخة بايظة)
+  setTimeout(function(){ try { L.rbu_good = PAGE_V; } catch (e) {} }, 4000);
+
+  function bar(html, cls) {
+    var b = document.getElementById('rbub');
+    if (!b) {
+      b = document.createElement('div'); b.id = 'rbub';
+      b.style.cssText = 'position:fixed;left:10px;right:10px;top:calc(env(safe-area-inset-top) + 10px);z-index:99999;background:#0f6b6e;color:#fff;border-radius:14px;padding:11px 14px;font:600 14px/1.5 Cairo,system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.35);display:flex;gap:10px;align-items:center;direction:rtl';
+      document.body.appendChild(b);
+    }
+    if (cls === 'warn') b.style.background = '#b45309';
+    b.innerHTML = html;
+    return b;
+  }
+  function btn(t, f) { var x = document.createElement('button'); x.textContent = t; x.style.cssText = 'font:inherit;font-weight:800;border:0;border-radius:10px;padding:6px 12px;background:#fff;color:#0f172a;flex:none'; x.onclick = f; return x; }
+  function get(u, raw) {
+    var o = {cache: 'no-store'}; if (raw) o.headers = {Accept: 'application/vnd.github.raw+json'};
+    var c = new AbortController(); setTimeout(function(){ c.abort(); }, 30000); o.signal = c.signal;
+    return fetch(u, o).then(function(r){ if (!r.ok) throw new Error(r.status); return r.text(); });
+  }
+  function check() {
+    get(API, true).then(function(t){
+      var m = JSON.parse(t);
+      // تحديث محتاج APK جديد (حاجة في الإشعارات أو الودجت)
+      if (m.minApk && m.minApk > APK_V && m.apk) {
+        var b = bar('<span style="flex:1">فيه نسخة جديدة من التطبيق لازم تتسطب</span>', 'warn');
+        b.appendChild(btn('نزّلها', function(){ location.href = RAW + m.apk; }));
+        b.appendChild(btn('✕', function(){ b.remove(); }));
+      }
+      if (!(m.v > PAGE_V) || (+L.rbu_v || 0) >= m.v) {
+        if ((+L.rbu_v || 0) >= m.v && m.v > PAGE_V) ready(m);   // نزل قبل كده بس لسه ما اتفتحش
+        return;
+      }
+      var files = m.files || [], got = {};
+      return Promise.all(files.map(function(f){
+        return get(RAW + m.v + '/' + f + '?v=' + m.v).then(function(h){ got[f] = h; });
+      })).then(function(){
+        if (!got['main.html'] || got['main.html'].indexOf('__RB_OK__') < 0) throw new Error('bad');
+        files.forEach(function(f){ L['rbu:' + f] = got[f]; });
+        L.rbu_v = m.v; L.rbu_note = m.note || '';
+        try { delete L.rbu_bad; delete L.rbu_try; } catch (e) {}
+        ready(m);
+      });
+    }).catch(function(){});
+  }
+  function ready(m) {
+    var b = bar('<span style="flex:1">✓ نزل تحديث جديد للتطبيق' + (m.note ? '<br><small style="font-weight:400;opacity:.9">' + String(m.note).replace(/[<>&]/g, '') + '</small>' : '') + '</span>');
+    b.appendChild(btn('شغّله دلوقتي', function(){ location.replace('index.html'); }));
+    b.appendChild(btn('✕', function(){ b.remove(); }));
+  }
+  // الصفحات اللي جوه (الأورنيك، التطهيرات، الأملاك): لو النسخة دي جاية من التحديث، صفحاتها محفوظة برضه
+  window.rbSubLoad = function(f){
+    try {
+      var n = f.dataset.src, h = L['rbu:' + n];
+      if (h && String(L.rbu_v) === String(PAGE_V)) { f.srcdoc = h; return; }
+    } catch (e) {}
+    f.src = f.dataset.src;
+  };
+  setTimeout(check, 2500);
+  document.addEventListener('visibilitychange', function(){ if (!document.hidden) setTimeout(check, 1500); });
+})();
+</script>
+</body>
+</html>

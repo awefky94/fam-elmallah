@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ترع هندسة بشبيش</title>
+<style>
+:root{
+  --bg:#f3f6f5; --card:#ffffff; --ink:#14302b; --muted:#5d746f; --line:#dfe7e5;
+  --water:#0f766e; --water2:#14b8a6; --soft:#e3f4f1; --earth:#a16207; --earthsoft:#fbf3e2;
+  --shadow:0 1px 2px rgba(20,48,43,.06),0 4px 14px rgba(20,48,43,.06);
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0d1716; --card:#15221f; --ink:#e4efec; --muted:#93aaa5; --line:#253532;
+  --water:#2dd4bf; --water2:#5eead4; --soft:#173a35; --earth:#e0b45c; --earthsoft:#2e2716;
+  --shadow:none;
+}}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--ink);font-family:"Cairo",system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.wrap{max-width:560px;margin:0 auto;padding:0 14px 40px}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:var(--water)}
+
+/* header */
+.hero{background:linear-gradient(160deg,#0f766e,#115e59 60%,#134e4a);color:#fff;padding:22px 18px 20px;border-radius:0 0 22px 22px;margin:0 -14px 14px;position:relative;overflow:hidden}
+.hero h1{font-size:23px;font-weight:800;line-height:1.3}
+.hero p{opacity:.85;font-size:14px;margin-top:2px}
+.hero svg.waves{position:absolute;left:0;right:0;bottom:0;width:100%;height:40px;opacity:.18}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px;position:relative}
+.stat{background:rgba(255,255,255,.12);border-radius:14px;padding:9px 8px;text-align:center}
+.stat b{display:block;font-size:19px;font-weight:800;font-variant-numeric:tabular-nums}
+.stat span{font-size:11.5px;opacity:.9}
+
+/* tabs */
+.tabs{display:flex;background:var(--card);border-radius:14px;padding:4px;box-shadow:var(--shadow);margin-bottom:12px;position:sticky;top:6px;z-index:5}
+.tabs button{flex:1;padding:9px 4px;border-radius:10px;font-size:14px;font-weight:700;color:var(--muted)}
+.tabs button.on{background:var(--water);color:#fff}
+@media (prefers-color-scheme:dark){.tabs button.on{color:#06201d}}
+
+.search{width:100%;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--card);font:inherit;font-size:15px;color:var(--ink);margin-bottom:10px}
+.search:focus{outline:2px solid var(--water2);border-color:transparent}
+
+/* list cards */
+.card{background:var(--card);border-radius:16px;box-shadow:var(--shadow);border:1px solid var(--line)}
+.item{display:flex;align-items:center;gap:12px;padding:13px 14px;width:100%;text-align:right;margin-bottom:8px}
+.item .ic{width:40px;height:40px;border-radius:12px;background:var(--soft);display:grid;place-items:center;flex:none}
+.item .t{flex:1;min-width:0}
+.item .t b{font-size:16px;font-weight:700;display:block}
+.item .t small{color:var(--muted);font-size:12.5px}
+.item .km{font-weight:800;color:var(--water);font-size:15px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.item .km small{font-weight:600;font-size:11px;color:var(--muted)}
+.chev{color:var(--muted);flex:none}
+.empty{text-align:center;color:var(--muted);padding:30px 0}
+
+/* tree */
+.tree{padding:12px 10px}
+.node{display:block}
+.node>button{display:flex;align-items:center;gap:8px;padding:7px 8px;border-radius:10px;width:100%;text-align:right}
+.node>button:active{background:var(--soft)}
+.node .dot{width:10px;height:10px;border-radius:50%;background:var(--water);flex:none}
+.node .nm{font-weight:700;font-size:15px}
+.node .sub{color:var(--muted);font-size:12px;margin-inline-start:auto;white-space:nowrap}
+.kids{margin-inline-start:14px;padding-inline-start:10px;border-inline-start:2px solid var(--water2)}
+.src{display:flex;align-items:center;gap:8px;padding:6px 8px;color:var(--muted);font-size:13px}
+
+/* glossary */
+.gl{padding:4px 14px}
+.gl div{padding:12px 0;border-bottom:1px solid var(--line)}
+.gl div:last-child{border:0}
+.gl b{display:block;font-size:15px;color:var(--water)}
+.gl p{font-size:14px;color:var(--ink);line-height:1.7}
+.note{font-size:13px;color:var(--muted);line-height:1.7;padding:12px 4px}
+
+/* detail */
+.top{display:flex;align-items:center;gap:8px;padding:14px 0 8px}
+.back{width:40px;height:40px;border-radius:12px;background:var(--card);box-shadow:var(--shadow);display:grid;place-items:center;flex:none;border:1px solid var(--line)}
+.top h2{font-size:22px;font-weight:800}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.fact{padding:12px}
+.fact span{font-size:12px;color:var(--muted);display:block}
+.fact b{font-size:18px;font-weight:800;font-variant-numeric:tabular-nums}
+.fact b small{font-size:12px;font-weight:600;color:var(--muted)}
+.fact.wide{grid-column:1/-1}
+.sentence{padding:14px;font-size:15px;line-height:1.9;margin-bottom:12px}
+.sentence a{font-weight:700;text-decoration:none;border-bottom:2px solid var(--water2)}
+h3{font-size:16px;font-weight:800;margin:18px 2px 8px}
+h3 small{font-weight:600;color:var(--muted);font-size:12.5px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{background:var(--soft);color:var(--ink);border-radius:999px;padding:6px 12px;font-size:13.5px;font-weight:700}
+
+/* strip */
+.strip{display:flex;height:34px;border-radius:10px;overflow:hidden;gap:2px;direction:rtl}
+.strip button{height:100%;min-width:6px;position:relative}
+.strip button.sel{outline:3px solid var(--ink);outline-offset:-3px}
+.stripax{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);margin-top:4px;font-variant-numeric:tabular-nums}
+
+.sec{padding:12px 14px;margin-bottom:8px;width:100%;text-align:right;display:block}
+.sec.sel{border-color:var(--water);box-shadow:0 0 0 2px var(--water2)}
+.sec .hd{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.sec .no{width:26px;height:26px;border-radius:8px;background:var(--water);color:#fff;font-weight:800;font-size:13px;display:grid;place-items:center}
+@media (prefers-color-scheme:dark){.sec .no{color:#06201d}}
+.sec .rng{font-weight:700;font-size:14.5px;font-variant-numeric:tabular-nums}
+.sec .ln{margin-inline-start:auto;color:var(--muted);font-size:12.5px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.grid4 div{background:var(--bg);border-radius:10px;padding:7px 4px;text-align:center}
+.grid4 span{display:block;font-size:10.5px;color:var(--muted);line-height:1.3}
+.grid4 b{font-size:14.5px;font-variant-numeric:tabular-nums}
+
+.xs{padding:12px}
+.xs svg{width:100%;height:auto;display:block}
+.xs p{font-size:12.5px;color:var(--muted);text-align:center;margin-top:4px}
+
+.box{padding:12px 14px;margin-bottom:8px}
+.box span{font-size:12px;color:var(--muted)}
+.box .v{font-size:14.5px;line-height:1.9;font-weight:600;white-space:pre-line}
+.covbar{position:relative;height:8px;background:var(--line);border-radius:4px;margin-top:6px}
+.covbar i{position:absolute;top:0;bottom:0;background:var(--earth);border-radius:4px}
+.legend{font-size:11.5px;color:var(--muted);margin-top:4px;display:flex;align-items:center;gap:6px}
+.legend i{width:14px;height:8px;border-radius:3px;background:var(--earth);display:inline-block}
+.covtot{font-size:18px;font-weight:800;color:var(--earth);margin:2px 0 6px}
+.covtot small{font-size:12px;color:var(--muted);font-weight:600}
+.covrow{display:flex;align-items:center;gap:8px;padding:7px 0;border-top:1px solid var(--line);font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
+.covrow b{margin-inline-start:auto;color:var(--earth)}
+.covrow .cn{width:22px;height:22px;border-radius:7px;background:var(--earthsoft);color:var(--earth);display:grid;place-items:center;font-size:12px;font-weight:800}
+.lin .covtot,.lin .covrow b{color:var(--water)}
+.lin .covrow .cn{background:var(--soft);color:var(--water)}
+.covbar.lin i,.legend.lin i{background:var(--water2)}
+.ic.mq{background:var(--earthsoft)}
+.mqbar{position:relative;height:14px;margin-top:6px;border-bottom:1px dashed var(--line)}
+.mqbar i{position:absolute;bottom:0;width:3px;height:12px;margin-right:-1.5px;border-radius:2px;background:var(--muted);cursor:pointer}
+.mqbar i.r{background:var(--earth)}.mqbar i.l{background:#6366f1}
+.legend.mq i{background:var(--earth);width:3px;height:10px}.legend.mq i.l{background:#6366f1}
+.seg{display:flex;gap:6px;margin-bottom:8px;overflow-x:auto}
+.seg button{padding:7px 12px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:13px;font-weight:700;white-space:nowrap;color:var(--muted)}
+.seg button.on{background:var(--earth);border-color:var(--earth);color:#fff}
+
+
+
+
+
+
+
+
+
+
+.mqhead{display:flex;align-items:center;gap:12px;padding:13px 14px;width:100%;text-align:right;margin-bottom:8px}
+.mqhead .t{flex:1;min-width:0}.mqhead .t b{display:block;font-size:16px;font-weight:800}.mqhead .t small{color:var(--muted);font-size:12.5px}
+.mqhead .tg{font-size:12.5px;font-weight:700;color:var(--earth)}
+.mqhead .arr{color:var(--earth);transition:transform .2s;flex:none}
+.mqhead[aria-expanded="true"] .arr{transform:rotate(180deg)}
+.tblwrap{overflow-x:auto;padding:0}
+.mqt{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+.mqt th{background:var(--earthsoft);color:var(--earth);font-weight:800;padding:8px 5px;font-size:12px;line-height:1.2;position:sticky;top:0}
+.mqt th small{font-weight:600;font-size:10px}
+.mqt td{padding:8px 5px;border-top:1px solid var(--line);text-align:center;white-space:nowrap}
+.mqt td.nm{text-align:right;font-weight:700;white-space:normal;min-width:90px}
+.mqt td.n{color:var(--muted);font-size:11.5px}
+.mqt td.a{font-weight:800;color:var(--earth)}
+.mqt tfoot td{background:var(--bg);font-weight:800;border-top:2px solid var(--line)}
+.mqt tr.mr{transition:background .3s}
+.mqt tr.hl td{background:var(--earthsoft)}
+.mqt tr.hide{display:none}
+.sechead .tg,.sechead .arr{color:var(--water)}
+.sect th{background:var(--soft);color:var(--water)}
+.sect td.a{color:var(--water)}
+.sect tr.sr{cursor:pointer}
+.sect tr.sel td{background:var(--soft);font-weight:800}
+.sect td{padding:9px 4px}
+.ic.lin{background:var(--soft)}.ic.cov{background:var(--earthsoft)}
+.linhead .tg,.linhead .arr{color:var(--water)}
+.lint th{background:var(--soft);color:var(--water)}.lint td.a{color:var(--water)}
+.mqhead.none .t small{color:var(--muted)}
+.ic.wk{background:#ede9fe}
+@media (prefers-color-scheme:dark){.ic.wk{background:#2e2350}}
+.wkhead .tg,.wkhead .arr{color:#7c3aed}
+@media (prefers-color-scheme:dark){.wkhead .tg,.wkhead .arr{color:#a78bfa}}
+.wkt th{background:#ede9fe;color:#6d28d9}
+@media (prefers-color-scheme:dark){.wkt th{background:#2e2350;color:#c4b5fd}}
+.wkt td.ty{font-size:12px;white-space:normal}
+.wkt td.dm{direction:ltr}
+.wkt tr.hl td{background:#ede9fe}
+@media (prefers-color-scheme:dark){.wkt tr.hl td{background:#2e2350}}
+.wkbar{position:relative;height:14px;margin-top:6px;border-bottom:1px dashed var(--line)}
+.wkbar i{position:absolute;bottom:0;width:8px;height:8px;margin-right:-4px;transform:rotate(45deg);background:#7c3aed;cursor:pointer;border-radius:1px}
+.wkbar i.q{background:#dc2626}
+.legend.wk i{width:8px;height:8px;transform:rotate(45deg);background:#7c3aed;margin:0 3px}
+.legend.wk i.q{background:#dc2626}
+.netmap{padding:8px 8px 10px;margin-bottom:6px}
+#netsvg{width:100%;height:auto;display:block;touch-action:manipulation}
+#netsvg .vis{fill:none;stroke-linecap:round;stroke-linejoin:round;transition:opacity .2s,stroke-width .2s}
+#netsvg .hit{fill:none;stroke:transparent;stroke-width:14;stroke-linecap:round;cursor:pointer}
+#netsvg .lb{font-family:Cairo,sans-serif;font-size:9.5px;font-weight:700;fill:var(--ink);text-anchor:middle;paint-order:stroke;stroke:var(--card);stroke-width:3px;stroke-linejoin:round;cursor:pointer}
+#netsvg .lb.big{font-size:12px;font-weight:800;fill:var(--water)}
+#netsvg .lb.sm{font-size:9px;font-weight:600;fill:var(--muted);cursor:default}
+#netsvg.has .ln:not(.on) .vis,#netsvg.has .ln:not(.on) .mouth{opacity:.25}
+#netsvg.has .lb[data-id]:not(.on){opacity:.35}
+#netsvg .ln.on .vis{stroke:var(--earth)!important;stroke-width:5px}
+#netsvg .ln.on .mouth{fill:var(--earth)!important}
+#netsvg .lb.on{fill:var(--earth);font-size:12px}
+.netinfo{display:flex;align-items:center;gap:8px;min-height:44px;padding:8px 6px 0;border-top:1px solid var(--line);margin-top:6px}
+.netinfo span{color:var(--muted);font-size:13px}
+.netinfo b{font-size:15px}
+.netinfo small{color:var(--muted);font-size:12px;flex:1}
+.netinfo button{background:var(--water);color:#fff;border-radius:10px;padding:7px 12px;font-size:13px;font-weight:700}
+@media (prefers-color-scheme:dark){.netinfo button{color:#06201d}}
+.foot{color:var(--muted);font-size:12px;text-align:center;margin-top:24px;line-height:1.7}
+.hide{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- HOME -->
+<section id="home">
+  <header class="hero">
+    <h1>ترع هندسة بشبيش</h1>
+    <p>اعرف كل ترعة: طولها، بتاخد مياهها منين، وتفاصيل قطاعاتها</p>
+    <div class="stats">
+      <div class="stat"><b id="sCount">0</b><span>ترعة</span></div>
+      <div class="stat"><b id="sLen">0</b><span>كم أطوال كلية</span></div>
+      <div class="stat"><b id="sArea">0</b><span>فدان إجمالي الزمام</span></div>
+    </div>
+    <svg class="waves" viewBox="0 0 400 40" preserveAspectRatio="none"><path d="M0 20 Q25 5 50 20 T100 20 T150 20 T200 20 T250 20 T300 20 T350 20 T400 20 V40 H0Z" fill="#fff"/></svg>
+  </header>
+
+  <nav class="tabs">
+    <button data-tab="list" class="on">الترع</button>
+    <button data-tab="tree">شجرة الشبكة</button>
+    <button data-tab="help">يعني إيه؟</button>
+  </nav>
+
+  <div id="tab-list">
+    <input class="search" id="q" type="search" placeholder="ابحث باسم الترعة أو المسقى…" autocomplete="off">
+    <div id="list"></div>
+  </div>
+
+  <div id="tab-tree" class="hide">
+    <p class="note">شكل مبسط لمسارات الترع على الطبيعة. اضغط على أي ترعة تشوف اسمها، وبعدين افتح تفاصيلها.</p>
+    <div class="card netmap"><svg id="netsvg" role="img" aria-label="خريطة مبسطة لشبكة الترع"></svg>
+      <div class="netinfo" id="netinfo"><span>اضغط على أي ترعة في الرسم</span></div>
+    </div>
+    <h3>الترتيب <small>· مين بياخد من مين</small></h3>
+    <div class="card tree" id="tree"></div>
+  </div>
+
+  <div id="tab-help" class="hide">
+    <div class="card gl">
+      <div><b>الفم</b><p>أول الترعة، المكان اللي بتاخد منه المية من الترعة الأكبر (المغذي).</p></div>
+      <div><b>الكيلو (ك)</b><p>المسافة من فم الترعة بالكيلومتر. «ك 2.5» يعني بعد الفم بـ 2 كيلو ونص.</p></div>
+      <div><b>القطاع</b><p>جزء من الترعة مقاساته ثابتة (عرض ومنسوب وانحدار). الترعة بتتقسم لكذا قطاع لأنها بتضيق كل ما نمشي ناحية آخرها.</p></div>
+      <div><b>منسوب القاع</b><p>ارتفاع أرضية الترعة بالمتر عن مستوى سطح البحر. بيقل كل ما نمشي عشان المية تنزل لوحدها.</p></div>
+      <div><b>عرض القاع</b><p>عرض أرضية الترعة من تحت بالمتر.</p></div>
+      <div><b>الميول الجانبية</b><p>ميل جسر الترعة (أفقي : رأسي). «3/2» جسر مايل أكتر وأهدى من «1/1».</p></div>
+      <div><b>الانحدار</b><p>القاع بينزل كام سنتيمتر في كل كيلومتر. «أفقي» يعني القاع مستوي ومفيش نزول.</p></div>
+      <div><b>الزمام</b><p>مساحة الأرض الزراعية اللي بتشرب من الترعة، بالفدان.</p></div>
+      <div><b>المسقى (الفتحة)</b><p>قناة صغيرة بتاخد المية من الترعة وتوصلها للأراضي. لكل مسقى موقع على الترعة بالكيلو، وبر (أيمن أو أيسر)، وزمام بالفدان، وطول.</p></div>
+      <div><b>الأعمال الصناعية</b><p>المنشآت المبنية على الترعة: الكباري، وقناطر الفم اللي بتتحكم في دخول المية، والحجوزات اللي بتحجز المية عشان ترفع منسوبها. الأبعاد مكتوبة بالمتر زي ما هي في البيان.</p></div>
+      <div><b>المغذي</b><p>الترعة الأكبر اللي الترعة دي بتاخد منها المية.</p></div>
+      <div><b>البر (أيمن / أيسر)</b><p>الترعة طالعة من أنهي ناحية من المغذي، وإنت ماشي مع اتجاه المية.</p></div>
+      <div><b>التبطين</b><p>الأجزاء اللي جوانبها وقاعها متغطية خرسانة أو حجر عشان تقلل تسريب المية.</p></div>
+      <div><b>التغطيات</b><p>الأطوال اللي الترعة فيها متغطية من فوق (مواسير أو بلاطات)، بالكيلومتر.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- DETAIL -->
+<section id="detail" class="hide"></section>
+
+<p class="foot">البيانات من جدول قطاعات الترع · الزمام من السجلات · الأطوال بالكيلومتر · الانحدار سم/كم</p>
+</div>
+
+<script>
+const C = [{"id": 1, "name": "بحر الملاح", "len": 23850, "area": 9340, "feeder": "بحر شبين", "bank": "ايسر", "loc": 33300, "lining": "لا يوجد", "cover": "لا يوجد", "secs": [{"f": 0, "t": 3900, "lvl": 2.6, "w": 16, "ss": "3/2", "s": 4.0}, {"f": 3900, "t": 9000, "lvl": 2.45, "w": 12, "ss": "3/2", "s": 4.0}, {"f": 9000, "t": 12500, "lvl": 2.25, "w": 11, "ss": "3/2", "s": 4.0}, {"f": 12500, "t": 20600, "lvl": 2, "w": 11, "ss": "3/2", "s": 6.0}, {"f": 20600, "t": 23850, "lvl": 1.04, "w": 10, "ss": "3/2", "s": 6.0}], "mesqas": [{"n": "بطينة", "k": 3.85, "b": "الأيمن", "a": 430, "l": 80}, {"n": "عودة", "k": 5.5, "b": "الأيمن", "a": 530, "l": 200}, {"n": "توحيدة", "k": 6.9, "b": "الأيسر", "a": 500, "l": 300}, {"n": "الشراكى", "k": 10.3, "b": "الأيمن", "a": 800, "l": 60}, {"n": "منصور باشا", "k": 11.05, "b": "الأيسر", "a": 800, "l": 240}, {"n": "الشرقاوى", "k": 11.1, "b": "الأيمن", "a": 800, "l": 200}, {"n": "ابو هلوس", "k": 11.55, "b": "الأيمن", "a": 800, "l": 300}, {"n": "ابو خميس", "k": 14.2, "b": "الأيسر", "a": 700, "l": 500}, {"n": "بزيره", "k": 14.44, "b": "الأيسر", "a": 500, "l": 60}, {"n": "نورى اغا", "k": 14.82, "b": "الأيسر", "a": 800, "l": 50}, {"n": "الست", "k": 15.29, "b": "الأيسر", "a": 1000, "l": 100}, {"n": "الباجور", "k": 15.325, "b": "الأيمن", "a": 1500, "l": 200}, {"n": "الوقف(الممالك)", "k": 16.0, "b": "الأيمن", "a": 1500, "l": 250}, {"n": "الترابيع", "k": 16.16, "b": "الأيسر", "a": 470, "l": 150}, {"n": "المسامير", "k": 16.73, "b": "الأيمن", "a": 1300, "l": 120}, {"n": "القبلية", "k": 16.9, "b": "الأيسر", "a": 1350, "l": 200}, {"n": "الماكينه", "k": 17.18, "b": "الأيسر", "a": 1200, "l": 200}, {"n": "الجنابيه", "k": 18.23, "b": "الأيسر", "a": 550, "l": 250}, {"n": "مغذى لومانه", "k": 19.08, "b": "الأيمن", "a": 1000, "l": 360}, {"n": "الاصاله", "k": 21.9, "b": "الأيسر", "a": 800, "l": 200}, {"n": "الحطابية 1", "k": 22.2, "b": "الأيمن", "a": 600, "l": 80}, {"n": "البركة", "k": 22.4, "b": "الأيسر", "a": 800, "l": 140}, {"n": "الضبعة", "k": 23.0, "b": "الأيسر", "a": 1100, "l": 100}, {"n": "احمد باشا شيمى", "k": 23.4, "b": "الأيمن", "a": 800, "l": 200}, {"n": "المخاطب", "k": 23.63, "b": "الأيسر", "a": 600, "l": 120}, {"n": "العادلى", "k": 23.63, "b": "الأيمن", "a": 1000, "l": 350}, {"n": "خفاجى", "k": 24.33, "b": "الأيمن", "a": 350, "l": 130}], "works": [{"n": "قنطرة الفم", "k": 0.0, "t": "فهمى حنين", "o": 3, "d": "15 × 7"}, {"n": "كبري الهاويس", "k": 0.0, "t": "حديد", "o": 1, "d": "11 × 7"}, {"n": "سكة حديد", "k": 1.4, "t": "حديد", "o": 1, "d": "43 × 8"}, {"n": "كوبرى السلخانة", "k": 1.6, "t": "خرسانة مسلحة", "o": 1, "d": "27 × 7"}, {"n": "كوبرى المرور", "k": 2.2, "t": "خرسانة مسلحة", "o": 1, "d": "50 × 12"}, {"n": "كوبرى الدائرى", "k": 3.4, "t": "خرسانة مسلحة", "o": 1, "d": "54 × 22"}, {"n": "قنطرة حجز", "k": 3.9, "t": "فهمى حنين", "o": 2, "d": "2×2.5 × 9"}, {"n": "كوبرى كفر الجنينة", "k": 6.3, "t": "خرسانة مسلحة", "o": 1, "d": "20 × 6"}, {"n": "كوبرى محلة حسن", "k": 8.64, "t": "خرسانة مسلحة", "o": 1, "d": "30 × 10"}, {"n": "حجز السرجانى", "k": 12.5, "t": "فهمى حنين", "o": 2, "d": "2×2.5 × 7"}, {"n": "كوبرى الغويط", "k": 14.47, "t": "خرسانة مسلحة", "o": 1, "d": "17 × 8"}, {"n": "كوبرى عطاف", "k": 15.6, "t": "خرسانة مسلحة", "o": 1, "d": "11.2 × 8.4"}, {"n": "كوبرى دمرو", "k": 17.85, "t": "خرسانة مسلحة", "o": 1, "d": "19 × 8"}, {"n": "كوبرى لومانة", "k": 18.95, "t": "خرسانة مسلحة", "o": 1, "d": "16 × 8"}, {"n": "كوبرى حمدى", "k": 20.3, "t": "خرسانة مسلحة", "o": 1, "d": "19 × 7"}, {"n": "كوبرى العادلى", "k": 23.63, "t": "خرسانة مسلحة", "o": 1, "d": "19 × 7"}]}, {"id": 2, "name": "ميت السراج", "len": 10050, "area": 4320, "feeder": "بحر الملاح", "bank": "ايمن", "loc": 10600, "lining": {"total": 1.86, "segs": [{"f": 1.0, "t": 1.11, "l": 0.11}, {"f": 1.6, "t": 2.65, "l": 1.05}, {"f": 3.25, "t": 3.75, "l": 0.5}, {"f": 6.35, "t": 6.55, "l": 0.2}]}, "cover": {"total": 2.705, "segs": [{"f": 2.445, "t": 2.5, "l": 0.055}, {"f": 5.4, "t": 6, "l": 0.6}, {"f": 9.18, "t": 11.23, "l": 2.05}]}, "secs": [{"f": 0, "t": 3850, "lvl": 2.31, "w": 5, "ss": "1/1", "s": 5.0}, {"f": 3850, "t": 4250, "lvl": 2.29, "w": 4.5, "ss": "1/1", "s": 5.0}, {"f": 4250, "t": 6000, "lvl": 2.2, "w": 3, "ss": "1/1", "s": 5.0}, {"f": 6000, "t": 7650, "lvl": 2.22, "w": 2.5, "ss": "1/1", "s": 5.0}, {"f": 7650, "t": 9000, "lvl": 2.12, "w": 2.5, "ss": "1/1", "s": 5.0}, {"f": 9000, "t": 10050, "lvl": 2.05, "w": 2, "ss": "1/1", "s": 5.0}], "mesqas": [{"n": "برام", "k": 0.3, "b": "الأيمن", "a": 85, "l": 500}, {"n": "ابو جلاجل", "k": 0.8, "b": "الأيسر", "a": 100, "l": 300}, {"n": "الجامع", "k": 1.0, "b": "الأيسر", "a": 80, "l": 100}, {"n": "الجزيره", "k": 1.1, "b": "الأيمن", "a": 100, "l": 700}, {"n": "رينه التيله", "k": 1.4, "b": "الأيسر", "a": 200, "l": 500}, {"n": "الفروجيه", "k": 1.75, "b": "الأيمن", "a": 120, "l": 375}, {"n": "حوض ذاك البر", "k": 1.95, "b": "الأيسر", "a": 100, "l": 400}, {"n": "ابو اللا شين", "k": 3.0, "b": "الأيمن", "a": 50, "l": 750}, {"n": "الفار", "k": 4.25, "b": "الأيمن", "a": 100, "l": 650}, {"n": "السنجا", "k": 5.5, "b": "الأيمن", "a": 50, "l": 500}, {"n": "ابو حصيا", "k": 5.55, "b": "الأيمن", "a": 180, "l": 500}, {"n": "السره(البردانه)", "k": 8.0, "b": "الأيمن", "a": 300, "l": 1500}, {"n": "امين", "k": 8.5, "b": "الأيمن", "a": 200, "l": 150}, {"n": "الحصه", "k": 8.8, "b": "الأيسر", "a": 350, "l": 1500}, {"n": "العرب", "k": 9.9, "b": "الأيمن", "a": 150, "l": 1250}, {"n": "الشوك", "k": 10.0, "b": "الأيمن", "a": 200, "l": 1200}], "works": [{"n": "قنطره الفم", "k": 0.0, "t": "فهمى حنين", "o": 2, "d": "2×2 × 8"}, {"n": "كوبرى الحوامدية", "k": 1.0, "t": "خرسانة مسلحة", "o": 1, "d": "9 × 8"}, {"n": "كوبرى خرسانه", "k": 1.5, "t": "خرسانة مسلحة", "o": 1, "d": "9 × 8"}, {"n": "كوبرى", "k": 2.4, "t": "خرسانة مسلحة", "o": 1, "d": "9 × 4"}, {"n": "كوبرى", "k": 3.8, "t": "خرسانة مسلحة", "o": 1, "d": "9 × 4"}, {"n": "حجز خضر", "k": 4.25, "t": "اكتاف مبانى", "o": 1, "d": "1.5 × 4"}, {"n": "كوبرى", "k": 5.0, "t": "خرسانة مسلحة", "o": 1, "d": "6 × 8"}, {"n": "حجز لومانه", "k": 6.0, "t": "فهمى حنين", "o": 1, "d": "1 × 8"}, {"n": "كوبرى", "k": 7.0, "t": "خرسانة مسلحة", "o": 1, "d": "6 × 8"}, {"n": "حجز الانشا", "k": 7.65, "t": "فتيل", "o": 1, "d": "1 × 4"}, {"n": "كوبرى", "k": 7.9, "t": "خرسانة مسلحة", "o": 1, "d": "5.2 × 7"}]}, {"id": 3, "name": "السواقى الكبار", "len": 2260, "area": 750, "feeder": "ميت السراج", "bank": "ايسر", "loc": 3500, "lining": {"total": 1.99, "segs": [{"f": 0, "t": 0.8, "l": 0.8}, {"f": 0.87, "t": 1.37, "l": 0.5}, {"f": 1.57, "t": 2.26, "l": 0.69}]}, "cover": "لا يوجد", "secs": [{"f": 0, "t": 2260, "lvl": 2.9, "w": 1.5, "ss": "1/1", "s": 9.0}], "mesqas": [{"n": "عبد القادر باشا", "k": 0.77, "b": "الأيسر", "a": 70, "l": 150}, {"n": "الهيشه", "k": 1.45, "b": "الأيسر", "a": 250, "l": 400}, {"n": "رفعت عنتر", "k": 1.65, "b": "الأيسر", "a": 200, "l": 550}], "works": [{"n": "قنطره الفم", "k": 0.0, "t": "فتيل", "o": 1, "d": "2 × 10"}, {"n": "كوبرى", "k": 0.77, "t": "خرسانة مسلحة", "o": 1, "d": "3 × 8"}, {"n": "كوبرى", "k": 1.44, "t": "خرسانة مسلحة", "o": 1, "d": "3 × 8"}]}, {"id": 4, "name": "حلق الجمل", "len": 2260, "area": 850, "feeder": "ميت السراج", "bank": "ايسر", "loc": 4000, "lining": "لا يوجد", "cover": "لا يوجد", "secs": [{"f": 0, "t": 2260, "lvl": 2.85, "w": 1.5, "ss": "1/1", "s": 8.0}], "mesqas": [{"n": "ميسره", "k": 1.05, "b": "الأيمن", "a": 250, "l": 700}, {"n": "الرمله", "k": 2.0, "b": "الأيمن", "a": 200, "l": 450}, {"n": "حوض الجزر", "k": 2.2, "b": null, "a": 150, "l": 300}, {"n": "القاطعة", "k": 2.6, "b": "الأيمن", "a": 100, "l": 250}], "works": [{"n": "قنطره الفم", "k": 0.0, "t": "فتيل", "o": 1, "d": "2 × 8"}, {"n": "كوبرى", "k": 1.25, "t": "خرسانة مسلحة", "o": 1, "d": "2 × 8"}, {"n": "كوبرى", "k": 2.0, "t": "خرسانة مسلحة", "o": 1, "d": "3.5 × 9"}]}, {"id": 5, "name": "لومانة", "len": 4210, "area": 1780, "feeder": "ميت السراج", "bank": "ايسر", "loc": 6000, "lining": {"total": 4.21, "segs": [{"f": 0, "t": 4.21, "l": 4.21}]}, "cover": {"total": 1.341, "segs": [{"f": 0, "t": 0.106, "l": 0.106}, {"f": 1.375, "t": 1.775, "l": 0.4}, {"f": 1.9, "t": 2.07, "l": 0.17}, {"f": 2.335, "t": 3, "l": 0.665}]}, "secs": [{"f": 0, "t": 1300, "lvl": 2.55, "w": 2.5, "ss": "1/1", "s": 7.0}, {"f": 1300, "t": 2300, "lvl": 2.46, "w": 2, "ss": "1/1", "s": 7.0}, {"f": 2300, "t": 4210, "lvl": 2.39, "w": 1.5, "ss": "1/1", "s": 7.0}], "mesqas": [{"n": "الطايفه", "k": 1.07, "b": "الأيمن", "a": 200, "l": 1000}, {"n": "الجزيره", "k": 1.48, "b": "الأيمن", "a": 100, "l": 800}, {"n": "احمد صالح", "k": 2.3, "b": "الأيمن", "a": 200, "l": 1000}, {"n": "درويش", "k": 2.45, "b": "الأيمن", "a": 200, "l": 1000}, {"n": "رمزى", "k": 2.88, "b": "الأيمن", "a": 200, "l": 1200}, {"n": "صبرا", "k": 2.95, "b": "الأيسر", "a": 200, "l": 1000}, {"n": "المسامير", "k": 3.0, "b": "الأيسر", "a": 135, "l": 750}, {"n": "حامد ابو الخير", "k": 3.35, "b": "الأيمن", "a": 100, "l": 650}, {"n": "حوض الغربى", "k": 3.75, "b": "الأيمن", "a": 100, "l": 900}, {"n": "الابعديه", "k": 4.15, "b": "الأيمن", "a": 120, "l": 150}, {"n": "مغذى لومانه", "k": 4.21, "b": "النهاية", "a": 150, "l": 660}], "works": [{"n": "قنطره الفم", "k": 0.0, "t": "فهمى حنين", "o": 1, "d": "2 × 8"}, {"n": "كوبرى", "k": 3.65, "t": "خرسانة مسلحة", "o": 1, "d": "3.5 × 7.7"}]}, {"id": 6, "name": "السرجانى", "len": 3690, "area": 1350, "feeder": "بحر الملاح", "bank": "ايمن", "loc": 12000, "lining": "لا يوجد", "cover": "لا يوجد", "secs": [{"f": 0, "t": 1100, "lvl": 3.24, "w": 2.5, "ss": "1/1", "s": 6.0}, {"f": 1100, "t": 2900, "lvl": 3.1, "w": 2, "ss": "1/1", "s": 10.0}, {"f": 2900, "t": 3690, "lvl": 2.94, "w": 1, "ss": "1/1", "s": 10.0}], "mesqas": [{"n": "العرب", "k": 0.5, "b": "الأيمن", "a": 150, "l": 1000}, {"n": "عزبه عيسى", "k": 1.2, "b": "الأيمن", "a": 100, "l": 400}, {"n": "عزيزه هانم", "k": 1.8, "b": "الأيسر", "a": 150, "l": 1500}, {"n": "البرامون(خديجه)", "k": 2.0, "b": "الأيمن", "a": 200, "l": 1000}, {"n": "الباجور", "k": 2.2, "b": "الأيسر", "a": 220, "l": 1000}, {"n": "الخطريه", "k": 2.35, "b": "الأيمن", "a": 110, "l": 350}, {"n": "ام عماره", "k": 2.8, "b": "الأيسر", "a": 140, "l": 550}], "works": [{"n": "قنطره الفم", "k": 0.0, "t": "فتيل", "o": 1, "d": "2 × 8"}, {"n": "كوبرى", "k": 1.0, "t": "خرسانة مسلحة", "o": 1, "d": "4 × 6"}, {"n": "كوبرى", "k": 1.8, "t": "خرسانة مسلحة", "o": 1, "d": "4 × 6"}, {"n": "كوبرى", "k": 1.97, "t": "ماسورة", "o": 1, "d": "1 × 6"}]}, {"id": 7, "name": "القيسة", "len": 2800, "area": 1300, "feeder": "بحر الملاح", "bank": "ايسر", "loc": 17600, "lining": "لا يوجد", "cover": {"total": 1.188, "segs": [{"f": 0, "t": 1.188, "l": 1.188}]}, "secs": [{"f": 0, "t": 2800, "lvl": 2, "w": 2, "ss": "1/1", "s": 5.0}], "mesqas": [{"n": "النشو العالى", "k": 0.5, "b": "الأيسر", "a": 100, "l": 400}, {"n": "النشو المنخفض", "k": 0.95, "b": "الأيسر", "a": 100, "l": 450}, {"n": "حافظ", "k": 1.3, "b": "الأيمن", "a": 130, "l": 200}, {"n": "الباشا", "k": 1.45, "b": "الأيسر", "a": 100, "l": 350}, {"n": "الجزيره", "k": 2.2, "b": "الأيسر", "a": 200, "l": 400}], "works": [{"n": "قنطره الفم", "k": 0.0, "t": "فهمى حنين", "o": 1, "d": "2 × 6"}, {"n": "كوبرى", "k": 1.165, "t": "خرسانة مسلحة", "o": 1, "d": "4 × 7"}]}, {"id": 8, "name": "بشبيش", "len": 5270, "area": 2750, "feeder": "بحر الملاح", "bank": "ايمن", "loc": 20650, "lining": "لا يوجد", "cover": {"total": 0.03, "segs": [{"f": 4.23, "t": 4.26, "l": 0.03}]}, "secs": [{"f": 0, "t": 2500, "lvl": 1.9, "w": 2.5, "ss": "1/1", "s": 3.0}, {"f": 2500, "t": 4200, "lvl": 1.83, "w": 2, "ss": "1/1", "s": 3.0}, {"f": 4200, "t": 5270, "lvl": 1.77, "w": 1.5, "ss": "1/1", "s": 3.0}], "mesqas": [{"n": "الترزى(الخليج)", "k": 0.4, "b": "الأيمن", "a": 300, "l": 1000}, {"n": "مليجى", "k": 0.95, "b": "الأيمن", "a": 350, "l": 1100}, {"n": "نوح", "k": 2.3, "b": "الأيمن", "a": 450, "l": 3500}, {"n": "ابو ثمانيه", "k": 2.5, "b": "الأيمن", "a": 400, "l": 2000}, {"n": "محمد احمد", "k": 2.6, "b": "الأيمن", "a": 300, "l": 500}, {"n": "سلطان", "k": 3.3, "b": "الأيسر", "a": 100, "l": 800}, {"n": "ابو شادى", "k": 4.6, "b": "الأيمن", "a": 200, "l": 800}], "works": [{"n": "قنطرة الفم", "k": 0.0, "t": "خرسانة مسلحة", "o": 1, "d": "2 × 8"}, {"n": "كوبرى", "k": 1.2, "t": "خرسانة مسلحة", "o": 1, "d": "4 × 6"}, {"n": "كوبرى", "k": 2.5, "t": "خرسانة مسلحة", "o": 1, "d": "4 × 6"}, {"n": "كوبرى", "k": 3.25, "t": "ماسورة", "o": 1, "d": "1 × 6"}, {"n": "كوبرى", "k": 4.3, "t": "خرسانة مسلحة", "o": 1, "d": "4 × 6"}]}, {"id": 9, "name": "سنبارة", "len": 3170, "area": 1500, "feeder": "بحر الملاح", "bank": "ايمن", "loc": 20610, "lining": "لا يوجد", "cover": {"total": 0.655, "segs": [{"f": 0.98, "t": 1.545, "l": 0.565}, {"f": 1.77, "t": 1.86, "l": 0.09}]}, "secs": [{"f": 0, "t": 3170, "lvl": 2, "w": 2, "ss": "1/1", "s": 5.0}], "mesqas": [{"n": "الحطابيه والهيشة", "k": 0.02, "b": "الأيمن", "a": 325, "l": 1000}, {"n": "الخزان", "k": 0.95, "b": "الأيسر", "a": 50, "l": 70}, {"n": "الباحه", "k": 1.2, "b": "الأيمن", "a": 110, "l": 250}, {"n": "السرو", "k": 1.25, "b": "الأيسر", "a": 150, "l": 500}, {"n": "الوسطانيه", "k": 1.5, "b": "الأيسر", "a": 90, "l": 100}, {"n": "عبيد", "k": 1.7, "b": "الأيسر", "a": 300, "l": 200}, {"n": "عكارش(البهوت)", "k": 3.17, "b": "الأيسر", "a": 60, "l": 300}], "works": [{"n": "قنطرة الفم", "k": 0.0, "t": "فهمى حنين", "o": 1, "d": "2 × 6"}]}, {"id": 10, "name": "شيمى", "len": 5300, "area": 2500, "feeder": "بحر الملاح", "bank": "ايمن", "loc": 22100, "lining": "لا يوجد", "cover": "لا يوجد", "secs": [{"f": 0, "t": 2500, "lvl": 1.9, "w": 2.5, "ss": "1/1", "s": 3.0}, {"f": 2500, "t": 4000, "lvl": 1.5, "w": 2.5, "ss": "1/1", "s": 3.0}, {"f": 4000, "t": 5300, "lvl": 1.46, "w": 2, "ss": "1/1", "s": 3.0}], "mesqas": [{"n": "الحطابية", "k": 0.7, "b": "الأيمن", "a": 50, "l": 400}, {"n": "عزبه ناشد", "k": 1.15, "b": "الأيسر", "a": 40, "l": 120}, {"n": "باسيلى", "k": 1.55, "b": "الأيمن", "a": 150, "l": 450}, {"n": "صالح", "k": 1.6, "b": "الأيسر", "a": 150, "l": 500}, {"n": "يونس", "k": 2.15, "b": "الأيمن", "a": 200, "l": 600}, {"n": "الديسطه", "k": 2.15, "b": "الأيسر", "a": 300, "l": 600}, {"n": "حوض الجرن", "k": 2.5, "b": "الأيسر", "a": 100, "l": 400}, {"n": "حوض الدهب", "k": 3.1, "b": "الأيمن", "a": 50, "l": 250}, {"n": "العجيزة", "k": 3.2, "b": "الأيسر", "a": 250, "l": 1200}, {"n": "مظهر", "k": 3.6, "b": "الأيسر", "a": 250, "l": 750}, {"n": "البريزه", "k": 3.85, "b": "الأيسر", "a": 150, "l": 500}, {"n": "الجعلى", "k": 4.05, "b": "الأيسر", "a": 150, "l": 200}, {"n": "ام عيسى", "k": 4.25, "b": "الأيمن", "a": 150, "l": 270}, {"n": "حسن زايد", "k": 5.0, "b": "الأيسر", "a": 100, "l": 200}, {"n": "الزناتى", "k": 5.3, "b": "الأيسر", "a": 300, "l": 800}], "works": [{"n": "قنطرة الفم", "k": 0.0, "t": "فهمى حنين", "o": 1, "d": "6 × 8"}, {"n": "كوبرى", "k": 0.9, "t": "خرسانة مسلحة", "o": 1, "d": "6 × 6"}, {"n": "كوبرى", "k": 2.15, "t": "خرسانة مسلحة", "o": 1, "d": "5 × 6"}, {"n": "كوبرى", "k": 2.65, "t": "خرسانة مسلحة", "o": 1, "d": "5 × 8"}, {"n": "كوبرى", "k": 3.2, "t": "خشب", "o": 1, "d": "2.7 × 3.5"}, {"n": "كوبرى", "k": 3.6, "t": "خرسانة مسلحة", "o": 1, "d": "5 × 8"}, {"n": "كوبرى", "k": 4.6, "t": "ماسورة", "o": 1, "d": "1 × 8.5"}]}, {"id": 11, "name": "طنبارة الجديدة", "len": 6000, "area": 1650, "feeder": "بحر الملاح", "bank": "ايسر", "loc": 23350, "lining": {"total": 6.0, "segs": [{"f": 0, "t": 6.0, "l": 6.0}]}, "cover": "لا يوجد", "secs": [{"f": 0, "t": 2100, "lvl": 1.7, "w": 2.5, "ss": "1/1", "s": 6.0}, {"f": 2100, "t": 6000, "lvl": 1.57, "w": 2, "ss": "1/1", "s": 6.0}], "mesqas": [{"n": "الاصلاح", "k": 0.0, "b": "الأيمن", "a": 100, "l": 500}, {"n": "الاصلاح", "k": 0.0, "b": "الأيسر", "a": 120, "l": 500}, {"n": "الاصلاح", "k": 1.5, "b": "الأيسر", "a": 120, "l": 500}, {"n": "السعديه", "k": 3.2, "b": "الأيسر", "a": 150, "l": 400}, {"n": "الكهرباء", "k": 3.7, "b": "الأيمن", "a": 150, "l": 700}, {"n": "26", "k": 5.0, "b": "الأيسر", "a": 150, "l": 700}, {"n": "حوش الدوار", "k": 5.0, "b": "الأيمن", "a": 70, "l": 500}, {"n": "سيدى حمود", "k": 5.55, "b": "الأيسر", "a": 300, "l": 500}, {"n": "المنشيه", "k": 5.6, "b": "الأيسر", "a": 140, "l": 500}, {"n": "دخميس", "k": 6.0, "b": "الأيسر", "a": 130, "l": 500}], "works": [{"n": "قنطرة الفم", "k": 0.0, "t": "فهمى حنين", "o": 1, "d": "2 × 10"}, {"n": "كوبرى", "k": 0.5, "t": "خرسانة مسلحة", "o": 1, "d": "5 × 6"}, {"n": "كوبرى", "k": 1.25, "t": "خرسانة مسلحة", "o": 1, "d": "4.5 × 7.25"}, {"n": "كوبرى", "k": 2.1, "t": "خرسانة مسلحة", "o": 1, "d": "4.5 × 7.25"}, {"n": "كوبرى", "k": 3.2, "t": "خرسانة مسلحة", "o": 1, "d": "4.8 × 7.1"}, {"n": "كوبرى", "k": 4.5, "t": "خرسانة مسلحة", "o": 1, "d": "4.5 × 7"}, {"n": "كوبرى", "k": 5.0, "t": "خرسانة مسلحة", "o": 1, "d": "4.5 × 7"}, {"n": "كوبرى", "k": 5.5, "t": "خرسانة مسلحة", "o": 1, "d": "4.5 × 7"}, {"n": "كوبرى", "k": 6.0, "t": "خرسانة مسلحة", "o": 1, "d": "4.5 × 7"}]}, {"id": 12, "name": "طنبارة الشرقية", "len": 11430, "area": 4180, "feeder": "بحر الملاح", "bank": "ايمن", "loc": 23850, "lining": {"total": 3.8, "segs": [{"f": 5.7, "t": 9.5, "l": 3.8}]}, "cover": {"total": 0.21, "segs": [{"f": 2.4, "t": 2.61, "l": 0.21}]}, "secs": [{"f": 0, "t": 2100, "lvl": 1.7, "w": 3.5, "ss": "1/1", "s": 4.0}, {"f": 2100, "t": 5150, "lvl": 1.22, "w": 3, "ss": "1/1", "s": 4.0}, {"f": 5150, "t": 9000, "lvl": 1.09, "w": 2.5, "ss": "1/1", "s": 4.0}, {"f": 9000, "t": 11430, "lvl": 0.94, "w": 1.5, "ss": "1/1", "s": 6.0}], "mesqas": [{"n": "جبران", "k": 0.35, "b": "الأيمن", "a": 250, "l": 1500}, {"n": "محب", "k": 1.0, "b": "الأيمن", "a": 700, "l": 3000}, {"n": "الغاب", "k": 1.3, "b": "الأيمن", "a": 600, "l": 3000}, {"n": "الابعديه", "k": 1.8, "b": "الأيمن", "a": 175, "l": 800}, {"n": "القندم", "k": 2.2, "b": "الأيمن", "a": 235, "l": 700}, {"n": "العبير", "k": 6.25, "b": "الأيمن", "a": 260, "l": 1500}, {"n": "الجارحى", "k": 6.6, "b": "الأيمن", "a": 320, "l": 1500}, {"n": "الاقطاعيات", "k": 8.0, "b": "الأيمن", "a": 200, "l": 1000}, {"n": "عليش", "k": 9.1, "b": "الأيمن", "a": 350, "l": 1500}], "works": [{"n": "قنطرة الفم", "k": 0.0, "t": "فهمى حنين", "o": 1, "d": "3 × 10"}, {"n": "كوبرى", "k": 0.35, "t": "خرسانة مسلحة", "o": 1, "d": "6 × 9"}, {"n": "كوبرى", "k": 1.0, "t": "خرسانة مسلحة", "o": 1, "d": "6 × 8"}, {"n": "كوبرى", "k": 2.5, "t": "خرسانة مسلحة", "o": 1, "d": "6 × 8"}, {"n": "كوبرى", "k": 4.3, "t": "خرسانة مسلحة", "o": 1, "d": "6 × 8"}, {"n": "قنطرة حجز", "k": 5.1, "t": "فهمى حنين", "o": 1, "d": "5 × 8.5"}, {"n": "كوبرى", "k": 7.2, "t": "اكتاف مبانى", "o": 1, "d": "5 × 8"}, {"n": "كوبرى", "k": 8.0, "t": "خرسانة مسلحة", "o": 1, "d": "4 × 8"}, {"n": "كوبرى", "k": 9.1, "t": "خرسانة مسلحة", "o": 1, "d": "4 × 7.8"}]}, {"id": 13, "name": "طنبارة الغربية", "len": 11600, "area": 2240, "feeder": "بحر الملاح", "bank": "ايسر", "loc": 23850, "lining": "لا يوجد", "cover": {"total": 0.705, "segs": [{"f": 7.24, "t": 7.5, "l": 0.26}, {"f": 8, "t": 8.445, "l": 0.445}]}, "secs": [{"f": 0, "t": 1100, "lvl": 1.1, "w": 7, "ss": "3/2", "s": 5.0}, {"f": 1100, "t": 2820, "lvl": 1.02, "w": 6, "ss": "3/2", "s": 5.0}, {"f": 2820, "t": 3820, "lvl": 0.96, "w": 5, "ss": "3/2", "s": 3.0}, {"f": 3820, "t": 6200, "lvl": 0.93, "w": 3.5, "ss": "3/2", "s": 3.0}, {"f": 6200, "t": 8450, "lvl": 0.5, "w": 2, "ss": "3/2", "s": 3.0}, {"f": 8450, "t": 10500, "lvl": 0.4, "w": 1.5, "ss": "3/2", "s": 3.0}, {"f": 10500, "t": 11600, "lvl": 0.35, "w": 1, "ss": "3/2", "s": 3.0}], "mesqas": [{"n": "الثابت", "k": 0.45, "b": "الأيسر", "a": 600, "l": 1000}, {"n": "الثمانين", "k": 1.0, "b": "الأيسر", "a": 700, "l": 1000}, {"n": "العينه", "k": 2.24, "b": "الأيسر", "a": 200, "l": 350}, {"n": "ابوعبد الله", "k": 2.8, "b": "الأيسر", "a": 300, "l": 500}, {"n": "الجعلانيه", "k": 5.4, "b": "الأيسر", "a": 1000, "l": 2000}, {"n": "الاصلاح", "k": 5.45, "b": "الأيسر", "a": 1000, "l": 2000}, {"n": "الشيشينى", "k": 6.2, "b": "الأيسر", "a": 300, "l": 500}, {"n": "ابو قوره", "k": 7.1, "b": "الأيسر", "a": 500, "l": 1400}, {"n": "عزبه ام يوسف", "k": 8.35, "b": "الأيسر", "a": 300, "l": 1000}, {"n": "السرايا", "k": 10.0, "b": "الأيسر", "a": 290, "l": 1000}, {"n": "العشب", "k": 10.7, "b": "الأيسر", "a": 170, "l": 800}], "works": [{"n": "قنطرة الفم", "k": 0.0, "t": "فهمى حنين", "o": 2, "d": "2×3 × 10"}, {"n": "كوبرى", "k": 0.45, "t": "خرسانة مسلحة", "o": 1, "d": "9 × 8"}, {"n": "كوبرى", "k": 2.3, "t": "خرسانة مسلحة", "o": 1, "d": "9 × 8.5"}, {"n": "قنطرة حجز", "k": 2.84, "t": "خرسانة مسلحة", "o": 1, "d": "9 × 4"}, {"n": "كوبرى", "k": 3.46, "t": "خرسانة مسلحة", "o": 1, "d": "8 × 6"}, {"n": "كوبرى", "k": 3.84, "t": "خرسانة مسلحة", "o": 1, "d": "3 × 10"}, {"n": "كوبرى", "k": 5.65, "t": "اكتاف مبانى", "o": 1, "d": "10 × 6"}, {"n": "قنطرة حجز", "k": 6.2, "t": "فهمى حنين", "o": 1, "d": "1.5 × 6"}, {"n": "كوبرى", "k": 7.7, "t": "خرسانة مسلحة", "o": 1, "d": "4.15 × 7.7"}, {"n": "كوبرى", "k": 9.0, "t": "خرسانة مسلحة", "o": 1, "d": "5 × 5"}, {"n": "كوبرى", "k": 10.0, "t": "خرسانة مسلحة", "o": 1, "d": "4 × 8"}, {"n": "كوبرى", "k": 11.35, "t": "ماسورة", "o": 1, "d": "1.25 × 6"}]}, {"id": 14, "name": "دخميس", "len": 4200, "area": 1450, "feeder": "طنبارة الغربية", "bank": "ايسر", "loc": 2840, "lining": "لا يوجد", "cover": "لا يوجد", "secs": [{"f": 0, "t": 1300, "lvl": 1.4, "w": 2.5, "ss": "1/1", "s": 6.0}, {"f": 1300, "t": 2700, "lvl": 1.32, "w": 2, "ss": "1/1", "s": 6.0}, {"f": 2700, "t": 4200, "lvl": 1.24, "w": 1.5, "ss": "1/1", "s": 6.0}], "mesqas": [{"n": "الغول", "k": 0.75, "b": "الأيمن", "a": 70, "l": 200}, {"n": "العرب", "k": 1.075, "b": "الأيسر", "a": 80, "l": 500}, {"n": "ابو ناجى", "k": 1.2, "b": "الأيسر", "a": 90, "l": 250}, {"n": "سرور", "k": 2.2, "b": "الأيسر", "a": 100, "l": 400}, {"n": "بدر", "k": 3.2, "b": "الأيسر", "a": 120, "l": 600}, {"n": "اصلان", "k": 3.5, "b": "الأيسر", "a": 68, "l": 200}, {"n": "ابو محارب", "k": 4.2, "b": "الأيسر", "a": 200, "l": 600}, {"n": "السده والنوارس", "k": 4.2, "b": "الأيمن", "a": 230, "l": 600}], "works": [{"n": "قنطرة الفم", "k": 0.0, "t": "فهمى حنين", "o": 1, "d": "2 × 7"}, {"n": "كوبرى", "k": 1.075, "t": "خرسانة مسلحة", "o": 1, "d": "5 × 8"}, {"n": "كوبرى", "k": 1.3, "t": "خرسانة مسلحة", "o": 1, "d": "5 × 6.7"}, {"n": "كوبرى", "k": 2.2, "t": "ماسورة", "o": 1, "d": "1.5 × 6"}, {"n": "كوبرى", "k": 2.75, "t": "خرسانة مسلحة", "o": 1, "d": "5 × 5"}, {"n": "كوبرى", "k": 3.54, "t": "خرسانة مسلحة", "o": 1, "d": "4.5 × 7"}, {"n": "كوبرى", "k": 4.52, "t": "خرسانة مسلحة", "o": 1, "d": "4.5 × 7"}]}, {"id": 15, "name": "الشهيدى", "len": 4270, "area": 1950, "feeder": "طنبارة الغربية", "bank": "ايسر", "loc": 3840, "lining": "لا يوجد", "cover": {"total": 0.483, "segs": [{"f": 0.31, "t": 0.57, "l": 0.26}, {"f": 1.147, "t": 1.255, "l": 0.108}, {"f": 1.925, "t": 2.04, "l": 0.115}]}, "secs": [{"f": 0, "t": 1900, "lvl": 1.25, "w": 3, "ss": "1/1", "s": 5.0}, {"f": 1900, "t": 3500, "lvl": 1.15, "w": 2, "ss": "1/1", "s": 5.0}, {"f": 3500, "t": 4270, "lvl": 1.07, "w": 1.5, "ss": "1/1", "s": 5.0}], "mesqas": [{"n": "الابعديه", "k": 0.3, "b": "الأيمن", "a": 110, "l": 1000}, {"n": "الحلوفه", "k": 0.62, "b": "الأيمن", "a": 21, "l": 200}, {"n": "الخشن", "k": 1.22, "b": "الأيسر", "a": 77, "l": 500}, {"n": "العرب", "k": 1.48, "b": "الأيسر", "a": 140, "l": 750}, {"n": "ابو ساطور", "k": 2.0, "b": "الأيسر", "a": 45, "l": 600}, {"n": "الغنام", "k": 2.34, "b": "الأيسر", "a": 90, "l": 700}, {"n": "لاشين اول", "k": 3.0, "b": "الأيسر", "a": 63, "l": 600}, {"n": "لاشين ثان", "k": 3.1, "b": "الأيسر", "a": 70, "l": 250}, {"n": "القليوبى", "k": 3.63, "b": "الأيسر", "a": 65, "l": 850}, {"n": "الخواجه", "k": 3.68, "b": "الأيمن", "a": 50, "l": 300}, {"n": "عطيه", "k": 3.85, "b": "الأيمن", "a": 95, "l": 500}, {"n": "ابو عيسى", "k": 4.0, "b": "الأيمن", "a": 58, "l": 500}, {"n": "الغفاره", "k": 4.1, "b": "الأيمن", "a": 25, "l": 200}, {"n": "السلخ", "k": 4.1, "b": "الأيسر", "a": 30, "l": 200}], "works": [{"n": "قنطرة الفم", "k": 0.0, "t": "خرسانة مسلحة", "o": 1, "d": "2 × 10.3"}, {"n": "كوبرى", "k": 0.57, "t": "خرسانة مسلحة", "o": 1, "d": "5 × 6"}, {"n": "كوبرى", "k": 2.34, "t": "خرسانة مسلحة", "o": 1, "d": "5 × 5"}, {"n": "كوبرى", "k": 3.0, "t": "خرسانة مسلحة", "o": 1, "d": "5 × 4"}, {"n": "كوبرى", "k": 3.5, "t": "خرسانة مسلحة", "o": 1, "d": "5 × 4"}, {"n": "كوبرى", "k": 4.27, "t": "خرسانة مسلحة", "o": 1, "d": "5 × 4"}]}, {"id": 16, "name": "دمقش", "len": 3830, "area": 1200, "feeder": "طنبارة الغربية", "bank": "ايسر", "loc": 6200, "lining": "لا يوجد", "cover": "لا يوجد", "secs": [{"f": 0, "t": 1800, "lvl": 1.25, "w": 2, "ss": "1/1", "s": 0}, {"f": 1800, "t": 3830, "lvl": 1.25, "w": 1.5, "ss": "1/1", "s": 8.0}], "mesqas": [{"n": "الاصلاح اول", "k": 1.5, "b": "الأيسر", "a": 300, "l": 1000}, {"n": "الروضه", "k": 1.5, "b": "الأيمن", "a": 200, "l": 600}, {"n": "الاصلاح ثان", "k": 1.8, "b": "الأيسر", "a": 180, "l": 650}, {"n": "عزبه 27", "k": 3.0, "b": "الأيسر", "a": 180, "l": 500}, {"n": "حلمى حسين", "k": 3.83, "b": "الأيمن", "a": 150, "l": 400}], "works": [{"n": "قنطرة الفم", "k": 0.0, "t": "فهمى حنين", "o": 1, "d": "2.6 × 7"}, {"n": "كوبرى", "k": 1.6, "t": "خرسانة مسلحة", "o": 1, "d": "4.1 × 7.7"}, {"n": "كوبرى", "k": 4.05, "t": "خرسانة مسلحة", "o": 1, "d": "4 × 8"}]}, {"id": 17, "name": "بحر المعاش", "len": 4600, "area": 585, "feeder": "بحر الملاح", "bank": "ايسر", "loc": 3900, "lining": "لا يوجد", "cover": "لا يوجد", "secs": [{"f": 0, "t": 2500, "lvl": 3, "w": 8, "ss": "3/2", "s": 5.0}, {"f": 2500, "t": 4600, "lvl": 2.78, "w": 6, "ss": "3/2", "s": 6.0}], "mesqas": [], "works": [{"n": "قنطرة الفم", "k": 0.0, "t": "فهمى حنين", "o": 2, "d": "2×2.5 × 11"}, {"n": "كوبرى", "k": 0.52, "t": "خرسانة مسلحة", "o": 1, "d": "18 × 12"}, {"n": "كوبرى", "k": 1.22, "t": "خرسانة مسلحة", "o": 1, "d": "15 × 11"}, {"n": "كوبرى", "k": 2.32, "t": "خرسانة مسلحة", "o": 1, "d": "13 × 10"}, {"n": "كوبرى", "k": 3.54, "t": "خرسانة مسلحة", "o": 1, "d": "15 × 8"}]}, {"id": 18, "name": "ميت الليت", "len": 5600, "area": 3635, "feeder": "بحر المعاش", "bank": "ايسر", "loc": 2030, "lining": "لا يوجد", "cover": {"total": 0.102, "segs": [{"f": 1.978, "t": 2, "l": 0.022}, {"f": 3.92, "t": 4, "l": 0.08}]}, "secs": [{"f": 0, "t": 2820, "lvl": 3, "w": 3.5, "ss": "1/1", "s": 6.0}, {"f": 2820, "t": 4570, "lvl": 2.83, "w": 2.5, "ss": "1/1", "s": 6.0}, {"f": 4570, "t": 5600, "lvl": 2.73, "w": 1.5, "ss": "1/1", "s": 6.0}], "mesqas": [{"n": "هاشم 1", "k": 0.8, "b": "الأيمن", "a": 250, "l": 1400}, {"n": "هاشم 2", "k": 1.1, "b": "الأيسر", "a": 200, "l": 1000}, {"n": "الشيخ عبدالله", "k": 1.3, "b": "الأيمن", "a": 250, "l": 1200}, {"n": "الغره", "k": 1.5, "b": "الأيسر", "a": 200, "l": 1000}, {"n": "خليل 1", "k": 1.7, "b": "الأيمن", "a": 200, "l": 800}, {"n": "القزاز", "k": 2.0, "b": "الأيسر", "a": 350, "l": 1500}, {"n": "جيوش", "k": 2.4, "b": "الأيسر", "a": 400, "l": 2300}, {"n": "ابوالحسن", "k": 2.47, "b": "الأيمن", "a": 250, "l": 900}, {"n": "قادوس", "k": 3.28, "b": "الأيسر", "a": 300, "l": 1500}, {"n": "منصور باشا", "k": 4.0, "b": "الأيمن", "a": 350, "l": 2000}, {"n": "قادوس 2", "k": 4.5, "b": "الأيسر", "a": 200, "l": 600}, {"n": "الجرد", "k": 5.75, "b": "الأيمن", "a": 300, "l": 1000}, {"n": "امتدد ميت الليت", "k": 5.75, "b": "النهاية", "a": 100, "l": 400}], "works": [{"n": "قنطرة الفم", "k": 0.0, "t": "فهمى حنين", "o": 1, "d": "2 × 5"}, {"n": "كوبرى", "k": 0.2, "t": "خرسانة مسلحة", "o": 1, "d": "5 × 7"}, {"n": "كوبرى", "k": 0.86, "t": "خرسانة مسلحة", "o": 1, "d": "5 × 7"}, {"n": "كوبرى", "k": 1.36, "t": "خرسانة مسلحة", "o": 1, "d": "5 × 7"}, {"n": "كوبرى", "k": 1.74, "t": "خرسانة مسلحة", "o": 1, "d": "5 × 7"}, {"n": "كوبرى", "k": 2.03, "t": "خرسانة مسلحة", "o": 1, "d": "5 × 7"}, {"n": "حجز", "k": 2.85, "t": "فهمى حنين", "o": 1, "d": "5 × 7"}, {"n": "كوبرى", "k": 3.3, "t": "خرسانة مسلحة", "o": 1, "d": "5 × 7"}, {"n": "كوبرى", "k": 4.0, "t": "خشب", "o": 1, "d": "3 × 5"}, {"n": "كوبرى", "k": 4.26, "t": "خرسانة مسلحة", "o": 1, "d": "4 × 6"}, {"n": "حجز", "k": 4.64, "t": "فهمى حنين", "o": 1, "d": "4 × 6"}, {"n": "كوبرى", "k": 5.05, "t": "ماسورة", "o": 1, "d": "1 × 6"}, {"n": "كوبرى", "k": 5.4, "t": "خرسانة مسلحة", "o": 1, "d": "3 × 6"}, {"n": "كوبرى", "k": 5.75, "t": "جيدة", "o": 1, "d": "3 × 6"}]}, {"id": 19, "name": "الفاروقية", "len": 5300, "area": 1200, "feeder": "بحر المعاش", "bank": "ايسر", "loc": 3550, "lining": {"total": 3.0, "segs": [{"f": 0, "t": 3.0, "l": 3.0}]}, "cover": {"total": 0.05, "segs": [{"f": 3.97, "t": 4.02, "l": 0.05}]}, "secs": [{"f": 0, "t": 2400, "lvl": 2.94, "w": 2, "ss": "1/1", "s": 7.0}, {"f": 2400, "t": 5300, "lvl": 2.77, "w": 1.5, "ss": "1/1", "s": 7.0}], "mesqas": [{"n": "الفاروقية القديمة", "k": 0.8, "b": "الأيسر", "a": 200, "l": 220}, {"n": "البرك", "k": 1.3, "b": "الأيسر", "a": 100, "l": 100}, {"n": "الموارث", "k": 2.0, "b": "الأيمن", "a": 200, "l": 150}, {"n": "دومة", "k": 2.4, "b": "الأيمن", "a": 160, "l": 150}, {"n": "الثمانية", "k": 3.3, "b": "الأيمن", "a": 300, "l": 200}, {"n": "عزام", "k": 3.9, "b": "الأيمن", "a": 200, "l": 650}, {"n": "عباس", "k": 4.7, "b": "الأيمن", "a": 400, "l": 1800}, {"n": "القيراطية", "k": 5.3, "b": "الأيمن", "a": 400, "l": 1100}], "works": [{"n": "قنطرة الفم", "k": 0.0, "t": "فهمى حنين", "o": 1, "d": "2 × 10"}, {"n": "كوبرى", "k": 0.16, "t": "خرسانة مسلحة", "o": 1, "d": "4 × 6"}, {"n": "كوبرى", "k": 0.77, "t": "خرسانة مسلحة", "o": 1, "d": "4 × 6"}, {"n": "كوبرى", "k": 1.4, "t": "خرسانة مسلحة", "o": 1, "d": "4 × 6"}, {"n": "كوبرى", "k": 1.68, "t": "خشب", "o": 1, "d": "3 × 4"}, {"n": "كوبرى", "k": 2.45, "t": "ماسورة", "o": 1, "d": "1 × 6"}, {"n": "كوبرى", "k": 3.5, "t": "خرسانة مسلحة", "o": 1, "d": "4 × 6"}, {"n": "كوبرى", "k": 4.025, "t": "خرسانة مسلحة", "o": 1, "d": "4 × 6"}, {"n": "كوبرى", "k": 4.76, "t": "ماسورة", "o": 1, "d": "1 × 6"}, {"n": "كوبرى", "k": 5.285, "t": "خرسانة مسلحة", "o": 1, "d": "4 × 6"}, {"n": "كوبرى", "k": 5.62, "t": "خرسانة مسلحة", "o": 1, "d": "4 × 6"}]}, {"id": 20, "name": "سامول", "len": 14350, "area": 7800, "feeder": "بحر المعاش", "bank": "ايسر", "loc": 4600, "lining": "لا يوجد", "cover": {"total": 0.905, "segs": [{"f": 5.98, "t": 6.855, "l": 0.875}, {"f": 7.11, "t": 7.14, "l": 0.03}]}, "secs": [{"f": 0, "t": 2780, "lvl": 2.95, "w": 5.5, "ss": "1/1", "s": 6.0}, {"f": 2780, "t": 5600, "lvl": 2.78, "w": 5, "ss": "1/1", "s": 4.0}, {"f": 5600, "t": 6600, "lvl": 2.67, "w": 3.5, "ss": "1/1", "s": 4.0}, {"f": 6600, "t": 10500, "lvl": 2.63, "w": 3, "ss": "1/1", "s": 5.0}, {"f": 10500, "t": 12500, "lvl": 2.43, "w": 2, "ss": "1/1", "s": 5.0}, {"f": 12500, "t": 14350, "lvl": 2.33, "w": 1.5, "ss": "1/1", "s": 5.0}], "mesqas": [{"n": "ديرب هاشم", "k": 1.0, "b": "الأيمن", "a": 200, "l": 650}, {"n": "البلتاجى", "k": 1.8, "b": "الأيمن", "a": 180, "l": 500}, {"n": "السنطاية", "k": 2.0, "b": "الأيسر", "a": 150, "l": 300}, {"n": "الشوكة", "k": 2.5, "b": "الأيسر", "a": 100, "l": 250}, {"n": "بسيمة", "k": 3.0, "b": "الأيسر", "a": 120, "l": 150}, {"n": "نخلة", "k": 3.5, "b": "الأيمن", "a": 200, "l": 500}, {"n": "البيه 2", "k": 3.6, "b": "الأيسر", "a": 140, "l": 300}, {"n": "الخزان", "k": 4.5, "b": "الأيسر", "a": 100, "l": 200}, {"n": "القيسة (غبريال)", "k": 5.0, "b": "الأيمن", "a": 400, "l": 600}, {"n": "المستجد", "k": 5.4, "b": "الأيسر", "a": 400, "l": 600}, {"n": "دمتنو", "k": 5.6, "b": "الأيسر", "a": 450, "l": 1000}, {"n": "يونس", "k": 6.3, "b": "الأيمن", "a": 120, "l": 300}, {"n": "دمتنو 2", "k": 7.3, "b": "الأيسر", "a": 150, "l": 400}, {"n": "دلاله", "k": 7.8, "b": "الأيسر", "a": 500, "l": 1500}, {"n": "مهجه", "k": 9.1, "b": "الأيمن", "a": 250, "l": 700}, {"n": "الشرقية", "k": 11.74, "b": "الأيسر", "a": 500, "l": 1000}, {"n": "عبدالله", "k": 12.74, "b": "الأيسر", "a": 400, "l": 1500}, {"n": "سيدى حمود", "k": 13.92, "b": "الأيسر", "a": 100, "l": 300}, {"n": "سيدى حمود", "k": 13.92, "b": "الأيمن", "a": 200, "l": 700}], "works": [{"n": "قنطرة الفم", "k": 0.0, "t": "فهمى حنين", "o": 2, "d": "2×3 × 7"}, {"n": "كوبرى", "k": 1.5, "t": "خرسانة مسلحة", "o": 1, "d": "5 × 8"}, {"n": "كوبرى", "k": 1.9, "t": "خرسانة مسلحة", "o": 1, "d": "5 × 7.5"}, {"n": "كوبرى", "k": 2.65, "t": "خرسانة مسلحة", "o": 1, "d": "5 × 7.5"}, {"n": "كوبرى", "k": 4.2, "t": "خرسانة مسلحة", "o": 1, "d": "5 × 7.5"}, {"n": "كوبرى", "k": 4.98, "t": "خرسانة مسلحة", "o": 1, "d": "5 × 7.5"}, {"n": "كوبرى", "k": 5.375, "t": "خرسانة مسلحة", "o": 1, "d": "5 × 7.5"}, {"n": "كوبرى", "k": 5.88, "t": "خرسانة مسلحة", "o": 1, "d": "5 × 7.5"}, {"n": "كوبرى", "k": 5.96, "t": "خرسانة مسلحة", "o": 1, "d": "4 × 7"}, {"n": "كوبرى", "k": 7.3, "t": "خرسانة مسلحة", "o": 1, "d": "4 × 6"}, {"n": "كوبرى", "k": 7.53, "t": "خرسانة مسلحة", "o": 1, "d": "4 × 6"}, {"n": "كوبرى", "k": 8.58, "t": "خرسانة مسلحة", "o": 1, "d": "4 × 6"}, {"n": "كوبرى", "k": 10.0, "t": "خرسانة مسلحة", "o": 1, "d": "4 × 6"}, {"n": "كوبرى", "k": 10.66, "t": "خرسانة مسلحة", "o": 1, "d": "4 × 6"}, {"n": "كوبرى", "k": 11.74, "t": "خرسانة مسلحة", "o": 1, "d": "4 × 6"}, {"n": "كوبرى", "k": 12.165, "t": "خرسانة مسلحة", "o": 1, "d": "4 × 6"}, {"n": "كوبرى", "k": 12.74, "t": "خرسانة مسلحة", "o": 1, "d": "4 × 6"}, {"n": "كوبرى", "k": 13.3, "t": "خرسانة مسلحة", "o": 1, "d": "4 × 6"}, {"n": "كوبرى", "k": 13.92, "t": "خرسانة مسلحة", "o": 1, "d": "4 × 6"}]}, {"id": 21, "name": "سندسيس", "len": 11200, "area": 5600, "feeder": "بحر المعاش", "bank": "ايسر", "loc": 4600, "lining": "لا يوجد", "cover": {"total": 0.06, "segs": [{"f": 5.2, "t": 5.26, "l": 0.06}]}, "secs": [{"f": 0, "t": 3600, "lvl": 2.95, "w": 6, "ss": "1/1", "s": 8.0}, {"f": 3600, "t": 4640, "lvl": 2.66, "w": 5, "ss": "1/1", "s": 8.0}, {"f": 4640, "t": 6800, "lvl": 2.58, "w": 3, "ss": "1/1", "s": 8.0}, {"f": 6800, "t": 11200, "lvl": 2.41, "w": 2, "ss": "1/1", "s": 8.0}], "mesqas": [{"n": "الحملة", "k": 0.5, "b": "الأيسر", "a": 150, "l": 900}, {"n": "جعفر", "k": 0.8, "b": "الأيسر", "a": 150, "l": 900}, {"n": "ابو حجازى", "k": 1.5, "b": "الأيسر", "a": 100, "l": 400}, {"n": "البركة", "k": 2.25, "b": "الأيمن", "a": 180, "l": 500}, {"n": "بركة لولو", "k": 2.7, "b": "الأيمن", "a": 180, "l": 500}, {"n": "عباس", "k": 3.55, "b": "الأيسر", "a": 300, "l": 1000}, {"n": "ام الستين", "k": 3.6, "b": "الأيمن", "a": 300, "l": 1000}, {"n": "رشدى", "k": 4.7, "b": "الأيمن", "a": 350, "l": 1000}, {"n": "الوزارة", "k": 5.2, "b": "الأيسر", "a": 120, "l": 300}, {"n": "الملاك", "k": 6.1, "b": "الأيسر", "a": 300, "l": 1000}, {"n": "الاصلاح 2", "k": 6.3, "b": "الأيمن", "a": 150, "l": 600}, {"n": "الاصلاح", "k": 6.5, "b": "الأيسر", "a": 400, "l": 1300}, {"n": "الاصلاح", "k": 6.55, "b": "الأيسر", "a": 400, "l": 1000}, {"n": "الاصلاح", "k": 6.85, "b": "الأيمن", "a": 200, "l": 600}, {"n": "الاصلاح", "k": 7.04, "b": "الأيسر", "a": 300, "l": 1000}, {"n": "الاصلاح", "k": 7.5, "b": "الأيمن", "a": 250, "l": 800}, {"n": "الاصلاح", "k": 7.55, "b": "الأيمن", "a": 200, "l": 800}, {"n": "نمرة البصل", "k": 8.3, "b": "الأيسر", "a": 200, "l": 700}, {"n": "الزغل", "k": 9.4, "b": "الأيمن", "a": 250, "l": 1000}, {"n": "تادرس", "k": 10.25, "b": "الأيسر", "a": 80, "l": 300}, {"n": "الجميزة", "k": 10.85, "b": "الأيمن", "a": 300, "l": 1000}], "works": [{"n": "قنطرة الفم", "k": 0.0, "t": "فهمى حنين", "o": 2, "d": "2×2.5 × 7"}, {"n": "كوبرى", "k": 1.13, "t": "خرسانة مسلحة", "o": 1, "d": "5 × 8"}, {"n": "كوبرى", "k": 2.3, "t": "خرسانة مسلحة", "o": 1, "d": "5 × 8"}, {"n": "كوبرى", "k": 3.63, "t": "خرسانة مسلحة", "o": 1, "d": "5 × 8"}, {"n": "كوبرى", "k": 5.13, "t": "خرسانة مسلحة", "o": 1, "d": "5 × 8"}, {"n": "كوبرى", "k": 5.8, "t": "خرسانة مسلحة", "o": 1, "d": "4 × 7"}, {"n": "حجز", "k": 6.13, "t": "خرسانة مسلحة", "o": 1, "d": "4 × 7"}, {"n": "كوبرى", "k": 6.8, "t": "خرسانة مسلحة", "o": 1, "d": "4 × 7"}, {"n": "كوبرى", "k": 7.5, "t": "خشب", "o": 1, "d": "3 × 6"}, {"n": "حجز", "k": 8.34, "t": "خرسانة مسلحة", "o": 1, "d": "2 × 7"}, {"n": "كوبرى", "k": 9.34, "t": "خرسانة مسلحة", "o": 1, "d": "4 × 6"}, {"n": "كوبرى", "k": 9.37, "t": "خرسانة مسلحة", "o": 1, "d": "4 × 6"}, {"n": "كوبرى", "k": 9.85, "t": "خرسانة مسلحة", "o": 1, "d": "4 × 6"}, {"n": "كوبرى", "k": 11.24, "t": "خرسانة مسلحة", "o": 1, "d": "4 × 6"}]}, {"id": 22, "name": "الرواتب", "len": 3370, "area": 3000, "feeder": "سندسيس", "bank": "ايسر", "loc": 4680, "lining": "لا يوجد", "cover": {"total": 0.38, "segs": [{"f": 0.7, "t": 0.74, "l": 0.04}, {"f": 3.08, "t": 3.67, "l": 0.34}]}, "secs": [{"f": 0, "t": 1500, "lvl": 2.05, "w": 2.5, "ss": "1/1", "s": 5.0}, {"f": 1500, "t": 3370, "lvl": 1.98, "w": 1.5, "ss": "1/1", "s": 5.0}], "mesqas": [{"n": "عباس", "k": 0.7, "b": "الأيسر", "a": 200, "l": 1100}, {"n": "نمرة 6", "k": 1.34, "b": "الأيمن", "a": 200, "l": 1800}, {"n": "نمرة 4", "k": 1.58, "b": "الأيمن", "a": 250, "l": 2000}, {"n": "الفقهاء", "k": 1.58, "b": "الأيسر", "a": 150, "l": 200}, {"n": "نمرة 2", "k": 1.82, "b": "الأيمن", "a": 150, "l": 1600}, {"n": "التحتانى", "k": 1.82, "b": "الأيسر", "a": 150, "l": 200}, {"n": "حوض الرواتب 1", "k": 2.3, "b": "الأيمن", "a": 150, "l": 2000}, {"n": "حوض الرواتب2", "k": 2.3, "b": "الأيسر", "a": 150, "l": 400}, {"n": "حوض الرواتب 3", "k": 2.55, "b": "الأيمن", "a": 200, "l": 1500}, {"n": "حوض الرواتب 4", "k": 2.55, "b": "الأيسر", "a": 200, "l": 400}, {"n": "قسطان", "k": 2.9, "b": "الأيمن", "a": 150, "l": 1000}, {"n": "قسطان", "k": 2.9, "b": "الأيسر", "a": 150, "l": 400}, {"n": "الاصلاح", "k": 3.0, "b": "الأيمن", "a": 100, "l": 1000}, {"n": "السبعة", "k": 3.4, "b": "الأيمن", "a": 200, "l": 700}], "works": [{"n": "قنطرة الفم", "k": 0.0, "t": "فهمى حنين", "o": 1, "d": "2 × 8"}, {"n": "كوبرى", "k": 0.74, "t": "خرسانة مسلحة", "o": 1, "d": "4 × 6"}, {"n": "كوبرى", "k": 2.9, "t": "خرسانة مسلحة", "o": 1, "d": "4 × 6"}]}, {"id": 23, "name": "جنابية الملاح اليسري", "len": 3270, "area": 230, "feeder": "بحر شبين", "bank": null, "loc": null, "lining": "لا يوجد", "cover": "لا يوجد", "secs": [{"f": 0, "t": 1800, "lvl": 2.18, "w": 3, "ss": "1/1", "s": 1.0}, {"f": 1800, "t": 3270, "lvl": 2, "w": 2, "ss": "1/1", "s": 1.0}], "mesqas": [], "works": [{"n": "قنطرة الفم", "k": 0.0, "t": "فهمى حنين", "o": 1, "d": "2 × 10"}, {"n": "كوبرى", "k": 0.98, "t": "جيدة", "o": 1, "d": "5 × 6"}, {"n": "كوبرى", "k": 1.45, "t": "جيدة", "o": 1, "d": "5 × 6"}, {"n": "كوبرى", "k": 1.63, "t": "جيدة", "o": 1, "d": "5 × 6"}]}, {"id": 24, "name": "ج 9 (ب) لبحر شبين", "len": 1500, "area": 220, "feeder": "بحر شبين", "bank": null, "loc": null, "lining": "لا يوجد", "cover": "لا يوجد", "secs": [{"f": 0, "t": 1500, "lvl": 2.18, "w": 1.5, "ss": "1/1", "s": 4.0}], "mesqas": [], "works": [{"n": "قنطرة الفم", "k": 0.0, "t": "فهمى حنين", "o": 1, "d": "2 × 6"}]}];
+const MAP = {"W": 360, "H": 582, "lines": [{"id": 1, "pts": [[282.4, 555.7], [278.1, 543.7], [281.9, 497.1], [275.9, 468.2], [282.3, 440.6], [271.1, 418.7], [275.2, 406.1], [288.4, 397.7], [288.0, 382.8], [294.1, 365.8], [290.9, 354.2], [268.5, 346.7], [242.8, 328.9], [231.5, 330.4], [225.6, 325.3], [225.6, 301.4], [219.6, 277.7], [210.1, 266.2], [208.4, 250.3], [223.0, 239.5], [230.4, 221.0], [229.5, 203.5], [198.6, 201.2], [169.1, 204.4], [159.2, 201.2]], "lab": [292.3, 365.9]}, {"id": 2, "pts": [[289.4, 351.8], [297.7, 332.4], [323.3, 320.4], [325.8, 305.0], [335.8, 297.0], [337.7, 268.8], [336.5, 258.7], [327.9, 250.8], [326.1, 223.2], [320.4, 211.2], [311.4, 206.6], [302.4, 211.7], [293.1, 198.4], [291.3, 184.4], [284.6, 179.4], [269.7, 177.6]], "lab": [319.3, 205.6]}, {"id": 3, "pts": [[328.6, 301.5], [293.1, 292.3], [294.1, 279.4]], "lab": [304.6, 290.3]}, {"id": 4, "pts": [[336.0, 293.4], [332.4, 285.7], [297.5, 271.2], [294.2, 278.6]], "lab": [300.1, 267.3]}, {"id": 5, "pts": [[328.5, 252.0], [238.0, 240.5]], "lab": [283.2, 241.2]}, {"id": 6, "pts": [[261.2, 333.3], [267.9, 305.9], [265.6, 289.6], [259.7, 288.1], [254.7, 278.5], [256.6, 261.8]], "lab": [263.3, 284.0]}, {"id": 7, "pts": [[207.2, 250.6], [198.6, 250.7], [183.9, 240.6], [152.7, 250.5]], "lab": [180.9, 236.6]}, {"id": 8, "pts": [[230.3, 204.6], [239.7, 206.1], [254.7, 174.8], [227.4, 116.8]], "lab": [250.5, 160.8]}, {"id": 9, "pts": [[229.5, 203.0], [218.6, 181.7], [231.5, 141.2]], "lab": [219.4, 174.2]}, {"id": 10, "pts": [[180.3, 202.9], [191.4, 158.5], [189.8, 138.0], [218.0, 119.1], [221.2, 107.5]], "lab": [190.6, 143.1]}, {"id": 11, "pts": [[163.3, 204.0], [147.8, 232.7], [52.3, 216.8]], "lab": [116.1, 222.4]}, {"id": 12, "pts": [[159.2, 200.8], [118.8, 181.5], [108.8, 172.6], [112.7, 153.6], [110.9, 140.7], [115.9, 127.5], [165.0, 90.4], [165.5, 76.1], [152.7, 62.5], [143.1, 28.0]], "lab": [214.3, 95.4]}, {"id": 13, "pts": [[158.8, 201.5], [133.1, 189.1], [106.6, 185.3], [98.3, 166.6], [108.7, 154.5], [103.5, 135.3], [105.3, 128.8], [125.1, 109.8], [160.1, 86.0], [161.5, 75.7], [143.2, 57.4], [144.5, 42.4], [135.8, 32.9]], "lab": [110.9, 118.4]}, {"id": 14, "pts": [[105.3, 183.4], [49.6, 190.4], [39.5, 182.7], [34.6, 159.0]], "lab": [59.1, 184.2]}, {"id": 15, "pts": [[99.3, 164.0], [89.0, 154.3], [48.3, 135.9], [36.7, 135.2], [22.0, 125.8]], "lab": [61.9, 137.0]}, {"id": 16, "pts": [[111.8, 121.4], [85.0, 88.4], [85.4, 50.5]], "lab": [86.5, 85.2]}, {"id": 17, "pts": [[277.2, 477.5], [208.8, 467.0], [194.3, 449.7]], "lab": [240.9, 485.9]}, {"id": 18, "pts": [[229.5, 470.4], [227.9, 435.2], [243.8, 411.9], [248.7, 395.3], [241.8, 392.2], [233.1, 377.8], [233.8, 354.0]], "lab": [237.1, 416.7]}, {"id": 19, "pts": [[206.1, 464.5], [204.0, 481.0], [191.9, 483.9], [172.9, 468.4], [155.3, 467.1], [148.7, 460.8], [126.3, 454.8], [114.2, 458.1]], "lab": [156.9, 462.2]}, {"id": 20, "pts": [[194.3, 448.0], [187.7, 435.9], [179.4, 396.6], [191.4, 374.6], [189.7, 359.9], [176.9, 344.7], [183.9, 330.0], [162.3, 318.9], [158.5, 292.3], [126.3, 256.3], [61.1, 247.9]], "lab": [168.2, 316.9]}, {"id": 21, "pts": [[193.5, 449.6], [169.2, 433.9], [159.6, 416.1], [101.2, 398.6], [73.7, 343.4], [91.3, 337.0], [94.5, 316.9], [69.8, 300.6]], "lab": [96.7, 384.5]}, {"id": 22, "pts": [[114.4, 403.0], [113.6, 407.4], [91.0, 412.9], [95.6, 441.2], [104.5, 458.0]], "lab": [92.6, 417.7]}, {"id": 23, "pts": [[279.8, 555.0], [279.7, 490.2]], "lab": [210.8, 526.6]}, {"id": 24, "pts": [[289.0, 554.7], [292.7, 550.4], [290.3, 539.2], [297.4, 528.9]], "lab": [290.8, 536.5]}], "mouth": [282.4, 555.7]};
+const byName = {}; C.forEach(c => byName[c.name] = c);
+const kids = n => C.filter(c => c.feeder === n);
+const km = m => (m/1000).toFixed(3);
+const fmt = n => n.toLocaleString('en-US');
+const bank = b => b ? b.replace('ايمن','أيمن').replace('ايسر','أيسر') : '';
+const nice = s => String(s).replace(/الي/g,'إلى').replace(/اجمال[يى]/g,'الإجمالي').replace(/ +\n/g,'\n').trim();
+const esc = s => String(s).replace(/[&<>"]/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
+const waterIc = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--water)" stroke-width="2" stroke-linecap="round"><path d="M2 8c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/><path d="M2 13c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/><path d="M2 18c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/></svg>';
+const mesqaIc = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--earth)" stroke-width="2.2" stroke-linecap="round"><path d="M4 4v16"/><path d="M4 12h16"/><path d="M14 8l4 4-4 4"/></svg>';
+const secIc = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--water)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/><path d="M9 6v12M15 6v12"/></svg>';
+const wkIc = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10h20"/><path d="M4 10v8M20 10v8"/><path d="M4 18a8 6 0 0 1 16 0"/></svg>';
+const chev = '<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg>';
+
+document.getElementById('sCount').textContent = C.length;
+document.getElementById('sArea').textContent = fmt(C.reduce((a,c)=>a+(c.area||0),0));
+document.getElementById('sLen').textContent = (C.reduce((a,c)=>a+c.len,0)/1000).toFixed(1);
+
+/* list */
+function renderList(q=''){
+  q = q.trim().replace(/[ىي]/g,'ي').replace(/[أإا]/g,'ا');
+  const norm = s => s.replace(/[ىي]/g,'ي').replace(/[أإا]/g,'ا');
+  const rows = C.filter(c => !q || norm(c.name).includes(q));
+  const ms = q ? C.flatMap(c => c.mesqas.map((m,i)=>({c,m,i}))).filter(x => norm(x.m.n).includes(q)) : [];
+  const mHTML = ms.length ? `<h3>مساقي <small>(${ms.length})</small></h3>` + ms.slice(0,60).map(x => `
+    <button class="card item" onclick="openMesqa(${x.c.id},${x.i})">
+      <span class="ic mq">${mesqaIc}</span>
+      <span class="t"><b>${esc(x.m.n)}</b><small>على ترعة ${esc(x.c.name)} · ${x.m.k===0?'الفم':'ك '+x.m.k.toFixed(3)}${x.m.b?' · البر '+esc(x.m.b.replace('ال','')):''}</small></span>
+      <span class="km">${fmt(x.m.a)} <small>فدان</small></span>${chev}
+    </button>`).join('') : '';
+  document.getElementById('list').innerHTML = (rows.length && ms.length ? '<h3>ترع</h3>' : '') + (rows.length || ms.length ? rows.map(c => `
+    <button class="card item" onclick="go(${c.id})">
+      <span class="ic">${waterIc}</span>
+      <span class="t"><b>${esc(c.name)}</b><small>${c.feeder ? 'بتاخد من ' + esc(c.feeder) : 'مغذي غير مسجل'} · ${c.secs.length} ${c.secs.length>2?'قطاعات':c.secs.length==2?'قطاعين':'قطاع'}${c.mesqas.length?' · '+c.mesqas.length+' مسقى':''}</small></span>
+      <span class="km">${km(c.len)} <small>كم</small></span>${chev}
+    </button>`).join('') + mHTML : '<p class="empty">مفيش ترعة أو مسقى بالاسم ده</p>');
+}
+let pendingMesqa = null;
+function openMesqa(id, i){ pendingMesqa = i; if (curId === id) show(id); else go(id); }
+document.getElementById('q').addEventListener('input', e => renderList(e.target.value));
+
+/* tree */
+function nodeHTML(c){
+  const k = kids(c.name);
+  return `<div class="node"><button onclick="go(${c.id})"><span class="dot"></span><span class="nm">${esc(c.name)}</span><span class="sub">${km(c.len)} كم</span></button>${k.length?`<div class="kids">${k.map(nodeHTML).join('')}</div>`:''}</div>`;
+}
+const roots = C.filter(c => !c.feeder || !byName[c.feeder]);
+const ext = [...new Set(roots.filter(r=>r.feeder).map(r=>r.feeder))];
+document.getElementById('tree').innerHTML =
+  ext.map(f => `<div class="src">${waterIc} ${esc(f)} (المصدر)</div><div class="kids">${roots.filter(r=>r.feeder===f).map(nodeHTML).join('')}</div>`).join('') +
+  (roots.some(r=>!r.feeder) ? `<div class="src" style="margin-top:10px">ترع مغذيها غير مسجل في الجدول</div><div class="kids">${roots.filter(r=>!r.feeder).map(nodeHTML).join('')}</div>` : '');
+
+/* network map */
+(function(){
+  const svg = document.getElementById('netsvg'), NS='http://www.w3.org/2000/svg';
+  svg.setAttribute('viewBox', `0 0 ${MAP.W} ${MAP.H}`);
+  const byId = {}; C.forEach(c => byId[c.id] = c);
+  const depth = c => { let d=0, x=c; while (x.feeder && byName[x.feeder]) { d++; x = byName[x.feeder]; } return d; };
+  const W = [4.2, 2.6, 1.8], COL = ['var(--water)','var(--water2)','#38bdf8'];
+  let html = '';
+  const ordered = MAP.lines.slice().sort((a,b)=>depth(byId[b.id])-depth(byId[a.id]));
+  ordered.forEach(l => {
+    const c = byId[l.id], d = Math.min(depth(c),2), dd = c.feeder && !byName[c.feeder] && c.id!==1 ? 1 : d;
+    const pts = l.pts.map(p=>p.join(',')).join(' ');
+    html += `<g class="ln" data-id="${l.id}"><polyline points="${pts}" class="vis" stroke="${COL[dd]}" stroke-width="${W[dd]}"/><polyline points="${pts}" class="hit"/><circle cx="${l.pts[0][0]}" cy="${l.pts[0][1]}" r="${dd?2.2:3}" class="mouth" fill="${COL[dd]}"/></g>`;
+  });
+  MAP.lines.forEach(l => { const c = byId[l.id];
+    html += `<text x="${l.lab[0]}" y="${l.lab[1]}" class="lb ${depth(c)===0&&c.id===1?'big':''}" data-id="${l.id}">${esc(c.name)}</text>`; });
+  const m = MAP.mouth;
+  html += `<g class="src"><path d="M${m[0]} ${m[1]+20} L${m[0]} ${m[1]+5}" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#ar)"/><text x="${m[0]-10}" y="${m[1]+20}" text-anchor="end" class="lb sm">من بحر شبين</text></g>`;
+  html += `<g transform="translate(22,24)" class="north"><path d="M0 -12 L5 4 L0 0 L-5 4Z" fill="var(--muted)"/><text y="16" text-anchor="middle" class="lb sm">ش</text></g>`;
+  svg.innerHTML = `<defs><marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="var(--muted)"/></marker></defs>` + html;
+  let sel = null;
+  function pick(id){
+    sel = id;
+    svg.classList.toggle('has', !!id);
+    svg.querySelectorAll('.ln,.lb[data-id]').forEach(g => g.classList.toggle('on', +g.dataset.id===id));
+    const c = byId[id];
+    document.getElementById('netinfo').innerHTML = c ? `<b>${esc(c.name)}</b><small>${km(c.len)} كم${c.feeder?' · من '+esc(c.feeder):''}</small><button onclick="go(${c.id})">افتح التفاصيل</button>` : '<span>اضغط على أي ترعة في الرسم</span>';
+  }
+  svg.addEventListener('click', e => { const g = e.target.closest('[data-id]'); pick(g ? +g.dataset.id : null); });
+})();
+
+/* tabs */
+document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('.tabs button').forEach(x => x.classList.toggle('on', x===b));
+  ['list','tree','help'].forEach(t => document.getElementById('tab-'+t).classList.toggle('hide', t!==b.dataset.tab));
+});
+
+/* detail */
+const shade = (w, max) => { const t = max ? w/max : 1; return `color-mix(in srgb, var(--water) ${Math.round(35+65*t)}%, var(--water2))`; };
+let cur = null, selSec = 0;
+
+function xsSVG(s){
+  const [h,v] = String(s.ss).split('/').map(Number);
+  const r = (h && v) ? h/v : 1;              // horizontal per 1 vertical
+  const D = 2;                               // schematic depth (m)
+  const W = s.w, top = W + 2*r*D, scale = 280/Math.max(top, 8);
+  const cx = 170, y0 = 30, y1 = y0 + D*scale*0.9;
+  const bx = W*scale/2, tx = top*scale/2;
+  return `<svg viewBox="0 0 340 ${y1+44}" role="img" aria-label="قطاع عرضي توضيحي">
+    <path d="M${cx-tx-20} ${y0} H${cx-tx} L${cx-bx} ${y1} H${cx+bx} L${cx+tx} ${y0} H${cx+tx+20}" fill="none" stroke="var(--earth)" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M${cx-tx+ (tx-bx)*0.18} ${y0+(y1-y0)*0.18} L${cx-bx} ${y1} H${cx+bx} L${cx+tx-(tx-bx)*0.18} ${y0+(y1-y0)*0.18}Z" fill="var(--water2)" opacity=".35"/>
+    <line x1="${cx-bx}" y1="${y1+16}" x2="${cx+bx}" y2="${y1+16}" stroke="var(--ink)" stroke-width="1.2"/>
+    <line x1="${cx-bx}" y1="${y1+11}" x2="${cx-bx}" y2="${y1+21}" stroke="var(--ink)"/><line x1="${cx+bx}" y1="${y1+11}" x2="${cx+bx}" y2="${y1+21}" stroke="var(--ink)"/>
+    <text x="${cx}" y="${y1+36}" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)" font-family="Cairo">عرض القاع ${s.w} م</text>
+    <text x="${cx}" y="${y0-12}" text-anchor="middle" font-size="12" fill="var(--muted)" font-family="Cairo">ميول ${s.ss}</text>
+  </svg>`;
+}
+
+
+const linIc = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--water)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l3 10h12l3-10"/><path d="M6 17h12"/></svg>';
+const covIc = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--earth)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="4" rx="1"/><path d="M5 10v8M19 10v8M5 15c2-1.5 4-1.5 7 0s5 1.5 7 0"/></svg>';
+function rangeBox(title, o, k){
+  const ic = k==='lin' ? linIc : covIc;
+  if (typeof o !== 'object' || !o) return `<div class="card mqhead ${k}head none" style="cursor:default">
+      <span class="ic ${k}">${ic}</span>
+      <span class="t"><b>${title}</b><small>${esc(nice(o))}</small></span></div>`;
+  const n = o.segs.length;
+  return `<button class="card mqhead ${k}head" id="${k}head" aria-expanded="false">
+      <span class="ic ${k}">${ic}</span>
+      <span class="t"><b>${title}</b><small>${o.total.toFixed(3)} كم إجمالي${n ? ' · '+(n>2?n+' أجزاء':n==2?'جزئين':'جزء واحد') : ''}</small></span>
+      <span class="tg">عرض الجدول</span>
+      <svg class="arr" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+    </button>
+    <div id="${k}body" class="hide" style="margin-bottom:8px">
+      ${n ? `<div class="card tblwrap"><table class="mqt ${k}t">
+        <thead><tr><th>م</th><th>من ك</th><th>إلى ك</th><th>الطول<br><small>كم</small></th></tr></thead>
+        <tbody>${o.segs.map((g,i)=>`<tr><td class="n">${i+1}</td><td>${g.f===0?'الفم':g.f.toFixed(3)}</td><td>${g.t.toFixed(3)}</td><td class="a">${g.l.toFixed(3)}</td></tr>`).join('')}</tbody>
+        <tfoot><tr><td></td><td class="nm" colspan="2">الإجمالي</td><td class="a">${o.total.toFixed(3)}</td></tr></tfoot>
+      </table></div>` : `<div class="card box" style="color:var(--muted)">أماكن ${title} مش متسجلة في الجدول</div>`}
+    </div>`;
+}
+function rangeBar(c, o, k, label){
+  if (typeof o !== 'object' || !o || !o.segs.length) return '';
+  const L = c.len/1000;
+  return `<div class="covbar ${k}" aria-label="${label}">${o.segs.map(g=>{const r=Math.min(g.f,L)/L*100, w=Math.max((Math.min(g.t,L)-Math.min(g.f,L))/L*100,0.8);return `<i style="right:${r}%;width:${w}%"></i>`}).join('')}</div>
+    <div class="legend ${k}"><i></i> ${label}</div>`;
+}
+
+let mqFilter = 'all';
+function mesqaSection(c){
+  const tot = c.mesqas.reduce((a,m)=>a+m.a,0);
+  const nR = c.mesqas.filter(m=>m.b==='الأيمن').length, nL = c.mesqas.filter(m=>m.b==='الأيسر').length;
+  return `<button class="card mqhead" id="mqhead" aria-expanded="false">
+      <span class="ic mq">${mesqaIc}</span>
+      <span class="t"><b>المساقي</b><small>${c.mesqas.length} مسقى · زمام ${fmt(tot)} فدان</small></span>
+      <span class="tg">عرض الجدول</span>
+      <svg class="arr" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+    </button>
+    <div id="mqbody" class="hide">
+    <div class="seg" id="mqseg">
+      <button data-f="all" class="on">الكل ${c.mesqas.length}</button>
+      <button data-f="الأيمن">البر الأيمن ${nR}</button>
+      <button data-f="الأيسر">البر الأيسر ${nL}</button>
+    </div>
+    <div class="card tblwrap"><table class="mqt" id="mqlist">
+      <thead><tr><th>م</th><th>المسقى</th><th>الكيلو</th><th>البر</th><th>الزمام<br><small>فدان</small></th><th>الطول<br><small>كم</small></th></tr></thead>
+      <tbody>${c.mesqas.map((m,i)=>`
+      <tr class="mr" data-i="${i}" data-b="${m.b||''}">
+        <td class="n">${i+1}</td>
+        <td class="nm">${esc(m.n)}</td>
+        <td>${m.k===0?'الفم':m.k.toFixed(3)}</td>
+        <td>${m.b ? esc(m.b.replace(/^ال/,'')) : '—'}</td>
+        <td class="a">${fmt(m.a)}</td>
+        <td>${(m.l/1000).toFixed(3)}</td>
+      </tr>`).join('')}</tbody>
+      <tfoot><tr><td></td><td class="nm">الإجمالي</td><td></td><td></td><td class="a" id="mqtot">${fmt(tot)}</td><td id="mqlen">${(c.mesqas.reduce((x,m)=>x+m.l,0)/1000).toFixed(3)}</td></tr></tfoot>
+    </table></div>
+    </div>`;
+}
+function toggleBox(k, open){
+  const h = document.getElementById(k+'head'), body = document.getElementById(k+'body'); if (!h) return;
+  open = open ?? body.classList.contains('hide');
+  body.classList.toggle('hide', !open); h.setAttribute('aria-expanded', open);
+  h.querySelector('.tg').textContent = open ? 'إخفاء' : 'عرض الجدول';
+}
+function toggleMesqas(open){ return toggleBox('mq', open); }
+function _oldToggleMesqas(open){
+  const h = document.getElementById('mqhead'), body = document.getElementById('mqbody'); if (!h) return;
+  open = open ?? body.classList.contains('hide');
+  body.classList.toggle('hide', !open); h.setAttribute('aria-expanded', open);
+  h.querySelector('.tg').textContent = open ? 'إخفاء' : 'عرض الجدول';
+}
+function bindMesqas(){
+  const seg = document.getElementById('mqseg'); if (!seg) return;
+  document.getElementById('mqhead').onclick = () => toggleMesqas();
+  seg.querySelectorAll('button').forEach(b => b.onclick = () => {
+    seg.querySelectorAll('button').forEach(x => x.classList.toggle('on', x===b));
+    const f = b.dataset.f;
+    let A=0, L=0;
+    document.querySelectorAll('#mqlist .mr').forEach(r => { const h = f!=='all' && r.dataset.b!==f; r.classList.toggle('hide', h); if(!h){ const m=cur.mesqas[+r.dataset.i]; A+=m.a; L+=m.l; } });
+    document.getElementById('mqtot').textContent = fmt(A); document.getElementById('mqlen').textContent = (L/1000).toFixed(3);
+  });
+  document.querySelectorAll('.mqbar i').forEach(t => t.onclick = () => flashMesqa(+t.dataset.m));
+}
+function flashMesqa(i){
+  toggleMesqas(true);
+  document.querySelectorAll('#mqseg button')[0].click();
+  const r = document.querySelector(`#mqlist .mr[data-i="${i}"]`); if (!r) return;
+  document.querySelectorAll('#mqlist .mr.hl').forEach(x=>x.classList.remove('hl'));
+  r.classList.add('hl'); r.scrollIntoView({behavior:'smooth', block:'center'});
+}
+
+function wkKind(n){ return /قنطر/.test(n) ? 'قنطرة' : /حجز/.test(n) ? 'حجز' : 'كوبري'; }
+function worksSection(c){
+  const W = c.works, cnt = {};
+  W.forEach(w => { const k = wkKind(w.n); cnt[k] = (cnt[k]||0)+1; });
+  const plural = {'كوبري':['كوبري','كوبريين','كباري'], 'قنطرة':['قنطرة','قنطرتين','قناطر'], 'حجز':['حجز','حجزين','حجوزات']};
+  const sum = ['كوبري','قنطرة','حجز'].filter(k=>cnt[k]).map(k => cnt[k]===1 ? plural[k][0]+' واحد'.replace('واحد', k==='قنطرة'?'واحدة':'واحد') : cnt[k]===2 ? plural[k][1] : cnt[k]+' '+plural[k][2]).join('، ');
+  return `<button class="card mqhead wkhead" id="wkhead" aria-expanded="false">
+      <span class="ic wk">${wkIc}</span>
+      <span class="t"><b>الأعمال الصناعية</b><small>${W.length===1?'عمل واحد':W.length===2?'عملين':W.length<=10?W.length+' أعمال':W.length+' عمل'} · ${sum}</small></span>
+      <span class="tg">عرض الجدول</span>
+      <svg class="arr" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+    </button>
+    <div id="wkbody" class="hide" style="margin-bottom:8px">
+      <div class="card tblwrap"><table class="mqt wkt" id="wklist">
+        <thead><tr><th>م</th><th>العمل الصناعي</th><th>الكيلو</th><th>النوع</th><th>الفتحات</th><th>الأبعاد<br><small>م</small></th></tr></thead>
+        <tbody>${W.map((w,i)=>`<tr class="wr" data-i="${i}"><td class="n">${i+1}</td><td class="nm">${esc(w.n)}</td><td>${w.k===0?'الفم':w.k.toFixed(3)}</td><td class="ty">${esc(w.t)}</td><td>${w.o??'—'}</td><td class="dm">${esc(w.d)}</td></tr>`).join('')}</tbody>
+      </table></div>
+    </div>`;
+}
+function flashWork(i){
+  toggleBox('wk', true);
+  const r = document.querySelector(`#wklist tr[data-i="${i}"]`); if (!r) return;
+  document.querySelectorAll('#wklist tr.hl').forEach(x=>x.classList.remove('hl'));
+  r.classList.add('hl'); r.scrollIntoView({behavior:'smooth', block:'center'});
+}
+
+function renderDetail(c){
+  cur = c;
+  const k = kids(c.name);
+  const maxW = Math.max(...c.secs.map(s=>s.w));
+  const f = c.feeder ? byName[c.feeder] : null;
+  const feederTxt = c.feeder ? (f ? `<a href="#c${f.id}" onclick="event.preventDefault();go(${f.id})">${esc(c.feeder)}</a>` : `<b>${esc(c.feeder)}</b>`) : '';
+  let sent = `ترعة <b>${esc(c.name)}</b> طولها <b>${km(c.len)} كم</b>`;
+  if (c.feeder) sent += `، وبتاخد مياهها من ${feederTxt}` + (c.bank ? ` من البر ال${bank(c.bank)}` : '') + (c.loc!=null ? ` عند الكيلو <b>${km(c.loc)}</b>` : '');
+  sent += c.area ? `، وبتروي حوالي <b>${fmt(c.area)} فدان</b>.` : '.';
+  if (k.length) sent += ` بيطلع منها ${k.length===1?'ترعة واحدة':k.length===2?'ترعتين':k.length+' ترع'}.`;
+
+  const s0 = c.secs[0], sL = c.secs[c.secs.length-1];
+  document.getElementById('detail').innerHTML = `
+    <div class="top"><button class="back" onclick="go(null)" aria-label="رجوع"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button><h2>${esc(c.name)}</h2></div>
+    <div class="card sentence">${sent}</div>
+    <div class="facts">
+      <div class="card fact"><span>الطول</span><b>${km(c.len)} <small>كم</small></b></div>
+      <div class="card fact"><span>الزمام</span><b>${c.area ? fmt(c.area)+' <small>فدان</small>' : '—'}</b></div>
+      <div class="card fact"><span>عرض القاع</span><b>${s0.w}${sL.w!==s0.w?' ← '+sL.w:''} <small>م</small></b></div>
+      <div class="card fact"><span>منسوب القاع</span><b>${s0.lvl}${sL.lvl!==s0.lvl?' ← '+sL.lvl:''} <small>م</small></b></div>
+    </div>
+    ${k.length ? `<h3>ترع بتاخد منها</h3><div class="chips">${k.map(x=>`<a class="chip" href="#c${x.id}" onclick="event.preventDefault();go(${x.id})" style="text-decoration:none">${esc(x.name)} · ك ${km(x.loc)}</a>`).join('')}</div>` : ''}
+
+    <h3>خريطة الترعة <small>· اضغط على أي جزء</small></h3>
+    <div class="card" style="padding:12px">
+      <div class="strip">${c.secs.map((s,i)=>`<button data-i="${i}" style="flex:${s.t-s.f};background:${shade(s.w,maxW)}" aria-label="قطاع ${i+1}"></button>`).join('')}</div>
+      ${rangeBar(c, c.lining, 'lin', 'أماكن التبطين')}
+      ${rangeBar(c, c.cover, 'cov', 'أماكن التغطيات')}
+      ${c.mesqas.length ? `<div class="mqbar">${c.mesqas.map((m,i)=>`<i data-m="${i}" class="${m.b==='الأيمن'?'r':m.b==='الأيسر'?'l':''}" style="right:${Math.min(m.k*1000/c.len,1)*100}%"></i>`).join('')}</div>
+      <div class="legend mq">أماكن المساقي: <i></i> البر الأيمن <i class="l"></i> البر الأيسر</div>` : ''}
+      ${c.works && c.works.length ? `<div class="wkbar">${c.works.map((w,i)=>`<i data-w="${i}" class="${wkKind(w.n)==='كوبري'?'':'q'}" style="right:${Math.min(w.k*1000/c.len,1)*100}%"></i>`).join('')}</div>
+      <div class="legend wk">الأعمال الصناعية: <i></i> كوبري <i class="q"></i> قنطرة / حجز</div>` : ''}
+      <div class="stripax"><span>الفم 0.000</span><span>النهاية ${km(c.len)}</span></div>
+    </div>
+    <button class="card mqhead sechead" id="sechead" aria-expanded="false" style="margin-top:18px">
+      <span class="ic">${secIc}</span>
+      <span class="t"><b>القطاعات</b><small>${c.secs.length} ${c.secs.length>2?'قطاعات':c.secs.length==2?'قطاعين':'قطاع'} · عرض القاع ${s0.w}${sL.w!==s0.w?' ← '+sL.w:''} م</small></span>
+      <span class="tg">عرض الجدول</span>
+      <svg class="arr" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+    </button>
+    <div id="secbody" class="hide">
+      <div class="card tblwrap"><table class="mqt sect" id="secs">
+        <thead><tr><th>م</th><th>من ك</th><th>إلى ك</th><th>الطول<br><small>كم</small></th><th>عرض القاع<br><small>م</small></th><th>منسوب القاع<br><small>م</small></th><th>الميول</th><th>الانحدار<br><small>سم/كم</small></th></tr></thead>
+        <tbody>${c.secs.map((s,i)=>`<tr class="sr" data-i="${i}" onclick="pickSec(${i})">
+          <td class="n">${i+1}</td><td>${s.f===0?'الفم':km(s.f)}</td><td>${km(s.t)}</td><td>${km(s.t-s.f)}</td>
+          <td class="a">${s.w}</td><td>${s.lvl}</td><td>${s.ss}</td><td>${s.s===0?'أفقي':s.s}</td></tr>`).join('')}</tbody>
+        <tfoot><tr><td></td><td class="nm" colspan="2">الإجمالي</td><td>${km(c.len)}</td><td colspan="4"></td></tr></tfoot>
+      </table></div>
+      <div class="card xs" id="xs" style="margin-top:8px"></div>
+    </div>
+
+    ${c.mesqas.length ? mesqaSection(c) : ''}
+    ${c.works && c.works.length ? worksSection(c) : ''}
+    ${rangeBox('التبطين', c.lining, 'lin')}
+    ${rangeBox('التغطيات', c.cover, 'cov')}
+  `;
+  document.querySelectorAll('.strip button').forEach(b => b.onclick = () => pickSec(+b.dataset.i, true));
+
+  pickSec(0);
+  document.getElementById('sechead').onclick = () => toggleBox('sec');
+  const wh = document.getElementById('wkhead'); if (wh) wh.onclick = () => toggleBox('wk');
+  document.querySelectorAll('.wkbar i').forEach(t => t.onclick = () => flashWork(+t.dataset.w));
+  ['lin','cov'].forEach(k => { const h = document.getElementById(k+'head'); if (h) h.onclick = () => toggleBox(k); });
+  bindMesqas();
+}
+
+function pickSec(i, scroll){
+  selSec = i;
+  const s = cur.secs[i];
+  document.querySelectorAll('.strip button').forEach(b => b.classList.toggle('sel', +b.dataset.i===i));
+  document.querySelectorAll('#secs tr.sr').forEach(b => b.classList.toggle('sel', +b.dataset.i===i));
+  document.getElementById('xs').innerHTML = xsSVG(s) + `<p>شكل توضيحي لقطاع ${i+1} (العمق مش متسجل في الجدول)</p>`;
+  if (scroll) { toggleBox('sec', true); document.querySelector(`#secs tr[data-i="${i}"]`).scrollIntoView({behavior:'smooth', block:'center'}); }
+}
+
+/* routing — every screen is a history entry, so the phone's back button returns to the list */
+let curId = null;
+const hashId = () => { const m = location.hash.match(/^#c(\d+)$/); return m ? +m[1] : null; };
+function show(id){
+  const c = id && C.find(x => x.id === id);
+  curId = c ? id : null;
+  document.getElementById('home').classList.toggle('hide', !!c);
+  document.getElementById('detail').classList.toggle('hide', !c);
+  if (c) { renderDetail(c); window.scrollTo(0,0); if (pendingMesqa!=null) { const i=pendingMesqa; pendingMesqa=null; setTimeout(()=>flashMesqa(i),60); } }
+  else { const y = history.state && history.state.y; window.scrollTo(0, y||0); }
+}
+function go(id){
+  if (!id) {                                   // in-page back button
+    if (history.state && history.state.c) { history.back(); return; }
+    show(null); return;
+  }
+  try {
+    const st = history.state || {};
+    history.replaceState(Object.assign({}, st, {y: curId ? 0 : window.scrollY}), '');
+    history.pushState({c:id, d:(st.d||0)+1}, '', '#c'+id);
+  } catch(e) { location.hash = 'c'+id; return; }
+  show(id);
+}
+function route(){ show(hashId()); }           // used by openMesqa when already on that canal
+window.addEventListener('popstate', e => show(e.state && e.state.c ? e.state.c : hashId()));
+window.addEventListener('hashchange', () => { if (hashId() !== curId) show(hashId()); });
+renderList();
+(function start(){
+  const id = hashId();
+  try {
+    history.replaceState({c:null, d:0}, '', '#home');
+    if (id) history.pushState({c:id, d:1}, '', '#c'+id);
+  } catch(e) {}
+  show(id);
+})();
+</script>
+<script>
+(function(){
+  const ROT = {"أ": ["سندسيس", "الرواتب", "القيسة", "بشبيش", "سنبارة", "شيمي", "ط الجديدة", "ط الشرقية", "جنابية الملاح"], "ب": ["ميت الليت", "الفاروقية", "ميت السراج", "حلق الجمل", "السواقي الكبار", "لومانة", "السرجاني", "جنابية شبين 9ب"], "ج": ["سامول", "ط الغربية", "دخميس", "الشهيدي", "دمقش"]};
+  const COL = {'أ':'#2563eb','ب':'#059669','ج':'#d97706'}, OFF = '#94a3b8';
+  const norm = s => String(s).replace(/ى/g,'ي').replace(/^ط /,'طنبارة ').replace(/\s+/g,' ').trim();
+  const ALIAS = {'جنابية شبين 9ب':'ج 9 (ب) لبحر شبين'};
+  const L = {};
+  for (const r in ROT) ROT[r].forEach(n => L[norm(ALIAS[n]||n)] = r);
+  const rotOf = name => { const a = norm(name); if (L[a]) return L[a];
+    for (const k in L) if (a.startsWith(k) || k.startsWith(a)) return L[k]; return null; };
+  const colOf = c => { const r = c && rotOf(c.name); return r ? COL[r] : OFF; };
+  const byId = {}; C.forEach(c => byId[c.id] = c);
+  function paint(){
+    const svg = document.getElementById('netsvg'); if (!svg) return;
+    svg.querySelectorAll('.ln[data-id]').forEach(g => { const col = colOf(byId[+g.dataset.id]);
+      const v = g.querySelector('.vis'), m = g.querySelector('.mouth');
+      if (v) v.setAttribute('stroke', col); if (m) m.setAttribute('fill', col); });
+    document.querySelectorAll('#tree .node > button').forEach(b => {
+      const id = +((b.getAttribute('onclick')||'').match(/go\((\d+)\)/)||[])[1];
+      const d = b.querySelector('.dot'); if (d && id) d.style.background = colOf(byId[id]); });
+    if (!document.getElementById('rotlegend')) {
+      const lg = document.createElement('div'); lg.id = 'rotlegend';
+      lg.style.cssText = 'display:flex;flex-wrap:wrap;gap:12px;justify-content:center;font-size:12.5px;font-weight:700;color:var(--muted);padding:6px 0 2px';
+      lg.innerHTML = [['أ',COL['أ']],['ب',COL['ب']],['ج',COL['ج']]].map(([r,c]) =>
+        `<span style="display:inline-flex;align-items:center;gap:5px"><i style="width:16px;height:5px;border-radius:3px;background:${c};display:inline-block"></i>دور ${r}</span>`).join('') +
+        `<span style="display:inline-flex;align-items:center;gap:5px"><i style="width:16px;height:5px;border-radius:3px;background:${OFF};display:inline-block"></i>مغذي (مش في الدور)</span>`;
+      svg.insertAdjacentElement('afterend', lg);
+    }
+  }
+  paint();
+})();
+</script>
+</body>
+</html>
