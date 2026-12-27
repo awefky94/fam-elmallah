@@ -595,10 +595,21 @@ load();
       });
     }).catch(function(){});
   }
+  // التحديث بيشتغل لوحده: لو التطبيق لسه مفتوح أو راجع قدام (أقل من 20 ثانية) ومحدش بيكتب حاجة ← يتحدّث على طول
+  // غير كده بيستنى الفتحة الجاية (اللودر بيفتح النسخة الجديدة لوحده)
+  var T0 = Date.now(), typed = false;
+  document.addEventListener('input', function(){ typed = true; }, true);
+  document.addEventListener('visibilitychange', function(){ if (!document.hidden) { T0 = Date.now(); typed = false; } });
   function ready(m) {
-    var b = bar('<span style="flex:1">✓ نزل تحديث جديد للتطبيق' + (m.note ? '<br><small style="font-weight:400;opacity:.9">' + String(m.note).replace(/[<>&]/g, '') + '</small>' : '') + '</span>');
-    b.appendChild(btn('شغّله دلوقتي', function(){ location.replace('index.html'); }));
-    b.appendChild(btn('✕', function(){ b.remove(); }));
+    var note = m.note ? '<br><small style="font-weight:400;opacity:.9">' + String(m.note).replace(/[<>&]/g, '') + '</small>' : '';
+    if (Date.now() - T0 < 20000 && !typed && !document.querySelector('#edm')) {
+      bar('<span style="flex:1">⟳ بيتحدّث التطبيق…' + note + '</span>');
+      setTimeout(function(){ location.replace('index.html'); }, 1200);
+    } else {
+      var b = bar('<span style="flex:1">✓ نزل تحديث — هيشتغل لوحده أول ما تفتح التطبيق تاني' + note + '</span>');
+      b.appendChild(btn('✕', function(){ b.remove(); }));
+      setTimeout(function(){ if (b.isConnected) b.remove(); }, 8000);
+    }
   }
   // الصفحات اللي جوه (الأورنيك، التطهيرات، الأملاك): لو النسخة دي جاية من التحديث، صفحاتها محفوظة برضه
   window.rbSubLoad = function(f){
