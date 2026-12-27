@@ -1,7 +1,12 @@
 {
-  "v": 45,
-  "minApk": 45,
+  "v": 46,
+  "minApk": 46,
   "apk": "RaiBashbish.apk",
-  "files": ["main.html", "orneek.html", "tathir.html", "amlak.html"],
-  "note": "التحديث التلقائي"
+  "files": [
+    "main.html",
+    "orneek.html",
+    "tathir.html",
+    "amlak.html"
+  ],
+  "note": "إصلاح الشاشة الفاضية"
 }
