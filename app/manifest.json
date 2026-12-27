@@ -1,6 +1,6 @@
 {
-  "v": 46,
-  "minApk": 46,
+  "v": 47,
+  "minApk": 47,
   "apk": "RaiBashbish.apk",
   "files": [
     "main.html",
@@ -8,5 +8,5 @@
     "tathir.html",
     "amlak.html"
   ],
-  "note": "إصلاح الشاشة الفاضية"
+  "note": "إشعار الدور بياخد الجدول الجديد لوحده"
 }

@@ -8,3 +8,5 @@
 - `RaiBashbish.apk`: آخر APK. رابط تنزيله للمشاركة: https://raw.githubusercontent.com/awefky94/fam-elmallah/main/app/RaiBashbish.apk
 
 **نشر تحديث:** `python3 make_app.py <v> <apk> app/<v>` من مشروع canal-app ← انسخ الملفات الأربعة (من غير index.html) ← زوّد `v` في manifest.json ← commit وpush.
+
+- `rot.json` (من 47): نصوص إشعار الدور الساعة 6 الصبح لكل يوم `{"yyyy-mm-dd": [العنوان, النص]}`. التطبيق بينزّله كل صبح، فلما الجدول يتحدّث (data.json في canal-app ← build4.py بيطلّع rot.json) الإشعار بيتحدّث لوحده من غير APK.
